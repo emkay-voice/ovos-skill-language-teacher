@@ -21,6 +21,7 @@ from ovos_utils.process_utils import RuntimeRequirements
 
 from .course import CourseLesson, course_list, load_course, module_named, next_module, read_words
 from .drill import Drill, ReadList, engine_key, same_answer
+from .pictures import Pictures, board_svg
 from .sentences import Sentences
 from .engines import all_engines
 from .lookup import LookupMixin
@@ -216,6 +217,17 @@ class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
             self._sentences = Sentences(self.settings.get("sentences_path") or None)
         return self._sentences
 
+    @property
+    def pictures(self) -> Pictures:
+        if getattr(self, "_pictures", None) is None:
+            self._pictures = Pictures(self.settings.get("pictures_path") or None)
+        return self._pictures
+
+    def draw_board(self, board: dict) -> str:
+        """A word's picture, when there is one, big above the word."""
+        picture = (board.get("drawing") or {}).get("picture")
+        return board_svg(board, picture) if picture else super().draw_board(board)
+
     def course_words(self, lang: str) -> dict:
         d = lang_dir(join(self.res_dir, "locale"), lang)
         path = find_file(d, f"course_{self.course['id']}.csv") if d else None
@@ -260,12 +272,15 @@ class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
             example = self.sentences.example(w["word"], target, self.lang)
             if example:
                 w["example"] = example
+            picture = self.pictures.svg(self.course.get("pictures", {}).get(w["concept"], ""))
+            if picture:                              # and its picture, to say what it is
+                w["picture"] = picture
         if not wl["words"]:
             self._say("language_unknown", {"languages": self.lang_name(target)})
             return
         typed = self.settings.get("typed_answers", True)
-        directions = ["to_native", "dictation", "gap", "to_target", "order"] if typed \
-            else ["to_native", "gap", "to_target_choice"]
+        directions = ["to_native", "picture", "dictation", "gap", "to_target", "order"] if typed \
+            else ["to_native", "picture", "gap", "to_target_choice"]
         self.run(CourseLesson(self._teacher(), learner, wl, self.engine_for_list(wl), self.lang_name(target),
                               typed=typed, directions=directions, module_name=wl["name"],
                               max_words=int(self.settings.get("max_words", 20)),

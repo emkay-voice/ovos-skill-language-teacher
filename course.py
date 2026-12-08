@@ -24,7 +24,7 @@ import yaml
 from .drill import Drill
 from .engines.vocabulary import Said, alternatives
 
-DIRECTIONS = ["to_native", "dictation", "gap", "to_target", "order"]
+DIRECTIONS = ["to_native", "picture", "dictation", "gap", "to_target", "order"]
 NEW_AT_ONCE = 6          # words shown in one lesson; the rest of a module comes next time
 
 
@@ -88,7 +88,7 @@ class CourseLesson(Drill):
                                     "count": len(self.new), "name": self.learner.get("name", "")})
             for w in self.new:
                 target = Said(alternatives(w["target"])[0], self.list["target"])
-                self.board.clear(str(target))
+                self.board.clear(str(target), {"picture": w["picture"]} if w.get("picture") else None)
                 self.say("course_show_word", {"target": target, "native": alternatives(w["native"])[0]})
                 if w.get("example"):
                     sentence, meaning = w["example"]

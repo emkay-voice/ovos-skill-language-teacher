@@ -92,6 +92,17 @@ sentences come from [Tatoeba](https://tatoeba.org) through
 offline, under CC BY 2.0 FR – a package of its own, installed with the
 teacher (about 100 KB). A word with no sentence just skips them.
 
+## Pictures
+
+A word with a clear picture – a dog, a red apple, the number three – shows it
+big on the screen while the word is shown, and there is one more kind of
+question: the picture, and **"what is this in German?"**, said or typed. Emkay
+can't be tapped yet, so the child names the picture rather than picking one.
+The pictures come from [ovos-teacher-data-pictures](https://github.com/emkay-voice/ovos-teacher-data-pictures)
+(Twemoji, CC BY 4.0, 1 MB); `pictures:` in `course.yaml` says which picture goes
+with a concept. A mother, a head or hair has none: a picture of a woman is not
+"mother".
+
 ## The dictionary
 
 Translations, meanings and other words come from
@@ -149,6 +160,7 @@ there is a voice for works; articles (for "nearly") and the names of the letters
 | `show_board` | `true` | The word written on the screen while it is said |
 | `lists_file` | | Where the word lists are kept |
 | `sentences_path` | | Example sentences from another folder than the installed package |
+| `pictures_path` | | Pictures from another folder than the installed package |
 
 ## Category
 **Education**

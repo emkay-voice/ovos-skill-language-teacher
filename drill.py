@@ -41,7 +41,7 @@ class Drill(Session):
         self.language = language                 # the target language's name, in the teacher's language
         self.directions = directions or ["to_native", "to_target" if typed else "to_target_choice"]
         self.max_words = max_words
-        self.limits = {"gap": 3, "order": 2}      # sentences take longer: a few of them a time
+        self.limits = {"gap": 3, "order": 2, "picture": 5}      # sentences take longer: a few of them a time
         self.spoken = spoken        # the other way round, the answer may also be said in the target language
         self.key = engine_key(wordlist)
         self.right = self.total = 0
@@ -67,6 +67,8 @@ class Drill(Session):
         words = words or list(self.list["words"])
         if direction in ("gap", "order"):
             words = [w for w in words if w.get("example")]
+        elif direction == "picture":
+            words = [w for w in words if w.get("picture")]
         self.rng.shuffle(words)
         return words[:min(self.max_words, self.limits.get(direction, self.max_words))]
 
@@ -93,8 +95,8 @@ class Drill(Session):
                               "name": name, "language": self.language})
         for n, direction in enumerate(self.directions):
             words = self.words_for(direction)
-            if direction in ("gap", "order") and not words:
-                continue                    # no sentences for these words: the round is skipped
+            if direction in ("gap", "order", "picture") and not words:
+                continue                    # no sentences or pictures for these words: the round is skipped
             if n:
                 self.board.clear(self.list["name"])
                 self.say("drill_" + direction, {"language": self.language})
@@ -117,7 +119,7 @@ class Drill(Session):
             return adaptive.RIGHT
         p.data["language"] = self.language
         self.display, self.last_problem = p.display, p
-        self.board.clear(self.title(p))
+        self.board.clear(self.title(p), p.drawing)
         mode = p.data.get("mode", SPEECH)
         if mode == TYPED and self.spoken and not p.data.get("typed_only"):
             # typed, or said in the target language: the device hears that one
