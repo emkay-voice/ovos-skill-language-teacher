@@ -1,0 +1,26 @@
+{
+ "skill_id": "ovos-skill-language-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-language-teacher",
+ "package_name": "ovos-skill-language-teacher",
+ "pip_spec": "ovos-skill-language-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Profesor de idiomas",
+ "description": "Pregunta el vocabulario de la semana en los dos sentidos – la palabra dicha con la voz correcta, la respuesta dicha o escrita – y dice cómo se pronuncia o se escribe una palabra.",
+ "examples": [
+  "Nueva lista de vocabulario en inglés",
+  "Palabra nueva dog significa perro",
+  "Pregúntame mi vocabulario",
+  "¿Cómo se pronuncia squirrel?",
+  "¿Cómo se escribe ritmo?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "language",
+  "vocabulary",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/icon.png"
+}

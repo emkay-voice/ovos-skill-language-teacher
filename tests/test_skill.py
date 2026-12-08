@@ -173,11 +173,25 @@ def test_read_the_list(skill, monkeypatch):
     assert any(d["lang"] == "de-DE" and d["utterance"].startswith("die Katze") for d in skill.spoken)
 
 
-def test_every_dialog_in_both_languages():
+def test_every_text_in_every_language():
+    """Every language has every intent, dialog and word of English, with the
+    the same {fields}; only a target language's own facts (articles, letters) may be missing."""
     import os
+    import re
     from os.path import dirname, join
     import ovos_skill_language_teacher as pkg
     root = join(dirname(pkg.__file__), "locale")
-    da, en = (set(os.listdir(join(root, lang))) for lang in ("da-DK", "en-US"))
-    assert da == en
+    own = {"articles.voc", "letters.value"}
+    en = set(os.listdir(join(root, "en-US"))) - own
+
+    def fields(lang, name):
+        return set(re.findall(r"{(\w+)}", open(join(root, lang, name), encoding="utf-8").read().lower()))
+    for lang in os.listdir(root):
+        have = set(os.listdir(join(root, lang)))
+        assert en <= have, (lang, en - have)
+        for name in en:
+            if name.endswith(".intent"):
+                assert fields(lang, name) == fields("en-US", name), (lang, name)
+            if name.endswith(".dialog"):                  # no field the teacher doesn't fill
+                assert fields(lang, name) <= fields("en-US", name), (lang, name)
     assert alternatives("hund / vovse") == ["hund", "vovse"]

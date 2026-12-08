@@ -1,0 +1,26 @@
+{
+ "skill_id": "ovos-skill-language-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-language-teacher",
+ "package_name": "ovos-skill-language-teacher",
+ "pip_spec": "ovos-skill-language-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Sprachlehrer",
+ "description": "Fragt die Vokabeln der Woche in beide Richtungen ab – das Wort mit der richtigen Stimme gesagt, die Antwort gesagt oder geschrieben – und sagt, wie man ein Wort ausspricht oder schreibt.",
+ "examples": [
+  "Neue Vokabelliste auf Englisch",
+  "Neue Vokabel dog heißt Hund",
+  "Frag mich meine Vokabeln ab",
+  "Wie spricht man squirrel aus?",
+  "Wie schreibt man Rhythmus?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "language",
+  "vocabulary",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/icon.png"
+}

@@ -1,0 +1,26 @@
+{
+ "skill_id": "ovos-skill-language-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-language-teacher",
+ "package_name": "ovos-skill-language-teacher",
+ "pip_spec": "ovos-skill-language-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Professor de llengües",
+ "description": "Pregunta el vocabulari de la setmana en els dos sentits – la paraula dita amb la veu correcta, la resposta dita o escrita – i diu com es pronuncia o s'escriu una paraula.",
+ "examples": [
+  "Nova llista de vocabulari en anglès",
+  "Paraula nova dog vol dir gos",
+  "Pregunta'm el vocabulari",
+  "Com es pronuncia squirrel?",
+  "Com s'escriu ritme?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "language",
+  "vocabulary",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/icon.png"
+}

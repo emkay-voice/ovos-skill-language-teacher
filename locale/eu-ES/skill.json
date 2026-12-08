@@ -1,0 +1,26 @@
+{
+ "skill_id": "ovos-skill-language-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-language-teacher",
+ "package_name": "ovos-skill-language-teacher",
+ "pip_spec": "ovos-skill-language-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Hizkuntza irakaslea",
+ "description": "Asteko hiztegia bi norabideetan galdetzen du – hitza ahots egokiarekin esanda, erantzuna esanda edo idatzita – eta hitz bat nola ahoskatzen edo idazten den esaten du.",
+ "examples": [
+  "Hiztegi zerrenda berria ingelesez",
+  "Hitz berria dog txakur da",
+  "Galdetu nire hiztegia",
+  "Nola ahoskatzen da squirrel?",
+  "Nola idazten da erritmoa?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "language",
+  "vocabulary",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/icon.png"
+}

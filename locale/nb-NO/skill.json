@@ -1,0 +1,26 @@
+{
+ "skill_id": "ovos-skill-language-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-language-teacher",
+ "package_name": "ovos-skill-language-teacher",
+ "pip_spec": "ovos-skill-language-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Språklærer",
+ "description": "Hører deg i ukas gloser begge veier – ordet sagt med riktig stemme, svaret sagt eller skrevet – og forteller hvordan et ord uttales eller staves.",
+ "examples": [
+  "Ny gloseliste på engelsk",
+  "Ny glose dog betyr hund",
+  "Hør meg i glosene",
+  "Hvordan uttales squirrel?",
+  "Hvordan staves rytme?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "language",
+  "vocabulary",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/icon.png"
+}

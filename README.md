@@ -88,8 +88,11 @@ Write two meanings with a slash: `hund / vovse`.
 
 ## Languages
 
-Teacher's language: Danish and English while the idea is being tried; then
-every Emkay language. Target languages: every Emkay language – Catalan,
+Teacher's language: every Emkay language – English and Danish written by hand,
+the others machine translated and only loosely read through by a native Dane
+(not by a Norwegian or a Swede). The shared words of every teacher – praise,
+"nearly", the learner's name – come from ovos-teacher-core, in English and
+Danish for now. Target languages: every Emkay language – Catalan,
 Danish, Dutch, English, French, Galician, German, Italian, Basque, Norwegian,
 Portuguese, Spanish and Swedish. The words come from the list, so any language
 there is a voice for works; articles (for "nearly") and the names of the letters

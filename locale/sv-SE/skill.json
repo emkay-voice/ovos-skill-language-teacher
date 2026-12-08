@@ -1,0 +1,26 @@
+{
+ "skill_id": "ovos-skill-language-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-language-teacher",
+ "package_name": "ovos-skill-language-teacher",
+ "pip_spec": "ovos-skill-language-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Språklärare",
+ "description": "Förhör veckans glosor åt båda hållen – ordet sagt med rätt röst, svaret sagt eller skrivet – och berättar hur ett ord uttalas eller stavas.",
+ "examples": [
+  "Ny gloslista på engelska",
+  "Ny glosa dog betyder hund",
+  "Förhör mig på mina glosor",
+  "Hur uttalas squirrel?",
+  "Hur stavas rytm?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "language",
+  "vocabulary",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/icon.png"
+}
