@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-language-teacher"
-version = "0.1.0a2"
+version = "0.1.0a3"
 description = "A language teacher by voice: hears this week's words (\"ugens gloser\") both ways – the word said with the right voice, the answer said or typed – and tells you how a word is pronounced or spelt. Made for Emkay, works on any OpenVoiceOS."
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -48,4 +48,4 @@ ovos_skill_language_teacher = ""
 "ovos_skill_language_teacher.engines" = "engines"
 
 [tool.setuptools.package-data]
-ovos_skill_language_teacher = ["locale/**/*", "*.json", "*.png", "*.svg"]
+ovos_skill_language_teacher = ["locale/**/*", "*.json", "*.yaml", "*.png", "*.svg"]

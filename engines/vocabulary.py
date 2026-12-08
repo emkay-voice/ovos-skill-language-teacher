@@ -15,6 +15,8 @@ Three ways of asking (the levels):
   language, and spelling can be checked exactly.
 * ``to_target_choice`` – the same, picking one of two (devices with no
   keyboard).
+* ``dictation`` – the word is said in the target language and typed in it:
+  "write what you hear". Always typed, and nothing on the screen gives it away.
 """
 import random
 import re
@@ -24,7 +26,7 @@ from typing import Dict, List, Optional
 from ovos_teacher_core.engine import (BOTH, CHOICE, TEXT, Check, Engine, Level, Param,
                                       Problem, Step, Verdict, _norm)
 
-DIRECTIONS = ["to_native", "to_target", "to_target_choice"]
+DIRECTIONS = ["to_native", "to_target", "to_target_choice", "dictation"]
 
 # how an answer is wanted (teacher-core's answer_mode)
 SPEECH, TYPED, EITHER = "speech", "text", "either"
@@ -61,7 +63,8 @@ class VocabularyEngine(Engine):
     params = [Param("direction", "choice", default="to_native", choices=DIRECTIONS)]
     levels = [Level("to_native", "g1", {"direction": "to_native"}),
               Level("to_target_choice", "g1", {"direction": "to_target_choice"}),
-              Level("to_target", "g2", {"direction": "to_target"})]
+              Level("to_target", "g2", {"direction": "to_target"}),
+              Level("dictation", "g2", {"direction": "dictation"})]
 
     def __init__(self, words: Optional[List[Dict]] = None, target_lang: str = "", native_lang: str = "",
                  articles: Optional[List[str]] = None):
@@ -110,6 +113,11 @@ class VocabularyEngine(Engine):
                         data={"word": natives[0], "a": choices[0], "b": choices[1], "mode": EITHER},
                         answer=target, kind=CHOICE, choices=choices,
                         display=f"{natives[0]} → {choices[0]} / {choices[1]}")
+        elif direction == "dictation":
+            p = Problem(question="dictation", data={"word": target, "mode": TYPED, "typed_only": True},
+                        answer=target, kind=TEXT, accepted=[Said(t, tl) for t in targets[1:]], display="?")
+            p.hints = [Step("hint_first_letter", {"letter": Said(self.bare(targets[0])[:1].upper(), tl)}),
+                       Step("hint_letters", {"letters": len(targets[0].replace(" ", ""))})]
         else:
             return None
         p.data.update({"target": target, "native": natives[0]})

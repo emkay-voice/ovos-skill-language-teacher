@@ -195,3 +195,41 @@ def test_every_text_in_every_language():
             if name.endswith(".dialog"):                  # no field the teacher doesn't fill
                 assert fields(lang, name) <= fields("en-US", name), (lang, name)
     assert alternatives("hund / vovse") == ["hund", "vovse"]
+
+
+def test_the_course_shows_new_words_then_tests_them(skill, monkeypatch):
+    lang(monkeypatch, "da-DK")
+    skill.progress.add("Sofie", "g2")
+    skill.wait_for_answer = lambda: right_answer(skill._session.last_problem)
+    skill.handle_course(Message("x", {"utterance": "lær mig engelsk", "language": "engelsk"}))
+    text = said(skill)
+    assert "farver" in text and "nye ord" in text
+    assert any(d["lang"] == "en-US" and d["utterance"].startswith("red") for d in skill.spoken)
+    assert "Skriv det, du hører" in text or "Hvordan staves" in text           # dictation
+    # the next times: the rest of the colours, then on to the animals
+    later = []
+    for _ in range(4):
+        skill.spoken.clear()
+        skill.handle_course(Message("x", {"utterance": "lær mig engelsk", "language": "engelsk"}))
+        later.append(said(skill))
+    assert any("om dyr" in t for t in later)
+    # a module named, German as the target: with the article
+    skill.spoken.clear()
+    skill.handle_course(Message("x", {"utterance": "lær mig dyr på tysk", "language": "tysk"}))
+    assert any(d["lang"] == "de-DE" and d["utterance"].startswith("der Hund") for d in skill.spoken)
+    learner = skill.progress.learner("Sofie")
+    colours = skill.course_module(skill.course["modules"][0], "en-US")
+    assert skill.module_known(learner, colours)
+
+
+def test_every_course_word_in_every_language():
+    import os
+    from os.path import dirname, join
+    import ovos_skill_language_teacher as pkg
+    from ovos_skill_language_teacher.course import load_course, read_words
+    root = dirname(pkg.__file__)
+    course = load_course(join(root, "course.yaml"))
+    concepts = {c for m in course["modules"] for c in m["words"]}
+    for lang in os.listdir(join(root, "locale")):
+        words = read_words(join(root, "locale", lang, "course_basics.csv"))
+        assert set(words) == concepts, (lang, concepts ^ set(words))
