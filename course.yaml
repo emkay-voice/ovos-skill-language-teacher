@@ -1,0 +1,19 @@
+# The basic course: everyday words for the little ones, the same in every
+# language. A word is a concept id; what it is in each language – and its
+# gender, for the article – is in locale/<lang>/course_basics.csv, our own words.
+id: basics
+modules:
+  - id: colours
+    words: [red, blue, green, yellow, black, white, orange, pink, purple, brown]
+  - id: animals
+    words: [dog, cat, horse, cow, pig, bird, fish, mouse, rabbit, sheep]
+  - id: family
+    words: [mother, father, sister, brother, baby, grandmother, grandfather, family, boy, girl]
+  - id: food
+    words: [apple, bread, milk, water, cheese, egg, banana, cake, ice_cream, carrot]
+  - id: numbers
+    words: [one, two, three, four, five, six, seven, eight, nine, ten]
+  - id: school
+    words: [book, pencil, school, teacher, table, chair, bag, paper, door, window]
+  - id: body
+    words: [head, hand, foot, eye, nose, mouth, ear, arm, leg, hair]

@@ -19,7 +19,8 @@ from ovos_teacher_core.speech import AnswerReader, find_file, in_lang, lang_dir
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 
-from .drill import Drill, ReadList, same_answer
+from .course import CourseLesson, course_list, load_course, module_named, next_module, read_words
+from .drill import Drill, ReadList, engine_key, same_answer
 from .engines import all_engines
 from .lookup import LookupMixin
 from .panel import PanelMixin
@@ -34,7 +35,8 @@ TARGETS = {"ca": "ca-ES", "da": "da-DK", "de": "de-DE", "en": "en-US", "es": "es
            "fr": "fr-FR", "gl": "gl-ES", "it": "it-IT", "nb": "nb-NO", "nl": "nl-NL", "pt": "pt-PT",
            "sv": "sv-SE"}
 
-LANGUAGE_INTENTS = ("drill", "new_list", "add_word", "read_list", "use_list", "pronounce", "spell", "translate")
+LANGUAGE_INTENTS = ("drill", "new_list", "add_word", "read_list", "use_list", "pronounce", "spell", "translate",
+                    "course")
 
 
 def same_lang(a: str, b: str) -> bool:
@@ -56,6 +58,7 @@ class WordReader(AnswerReader):
 
 class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
     teacher_id = "language"
+    TARGETS = TARGETS
     TARGETS_ALL = list(TARGETS.values())
 
     @classproperty
@@ -198,6 +201,63 @@ class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
         self.lists.use(wl, self._learner_key())
         self.lists.save()
         self._say("list_using", {"list": wl["name"], "count": len(wl["words"])})
+
+    # ---- the course ----------------------------------------------------------------
+    @property
+    def course(self) -> dict:
+        if getattr(self, "_course", None) is None:
+            self._course = load_course(join(dirname(__file__), "course.yaml"))
+        return self._course
+
+    def course_words(self, lang: str) -> dict:
+        d = lang_dir(join(self.res_dir, "locale"), lang)
+        path = find_file(d, f"course_{self.course['id']}.csv") if d else None
+        return read_words(path) if path else {}
+
+    def course_module(self, module: dict, target: str) -> dict:
+        """A module of the course as a word list, for a target language."""
+        r = self._teacher().renderer
+        key = f"module_{module['id']}"
+        return course_list(self.course, module, target, self.lang, self.course_words(target),
+                           self.course_words(self.lang), self.with_article, r.line(key) if r.has(key) else module["id"])
+
+    def module_known(self, learner: dict, wl: dict) -> bool:
+        """Every word sits: understood, and written (or picked) in the target language."""
+        st = learner.get("teachers", {}).get(self.teacher_id, {}).get(engine_key(wl)) or {}
+        levels = st.get("levels", {})
+
+        def sits(w, d):
+            return "mastered_at" in levels.get(f"{d}:{alternatives(w['target'])[0]}", {})
+        return bool(wl["words"]) and all(
+            sits(w, "to_native") and (sits(w, "to_target") or sits(w, "to_target_choice")) for w in wl["words"])
+
+    def handle_course(self, message):
+        """ "Lær mig engelsk", "lær mig dyr på tysk": the next module the learner
+        doesn't know yet, or the one named."""
+        utterance = message.data.get("utterance", "")
+        target = self.lang_in(message.data.get("language") or utterance) or self._default_target()
+        if same_lang(target, self.lang):
+            target = self._ask_lang()
+            if not target:
+                return
+        learner = self._learner()
+        if not learner:
+            return
+        named = module_named(self.course, utterance, lambda name: self.voc_list(name, lang=self.lang))
+        module = named or next_module(self.course, lambda m: self.module_known(learner, self.course_module(m, target)))
+        if module is None:
+            self._say("course_done", {"language": self.lang_name(target), "name": learner["name"]})
+            return
+        wl = self.course_module(module, target)
+        if not wl["words"]:
+            self._say("language_unknown", {"languages": self.lang_name(target)})
+            return
+        typed = self.settings.get("typed_answers", True)
+        directions = ["to_native", "dictation", "to_target"] if typed else ["to_native", "to_target_choice"]
+        self.run(CourseLesson(self._teacher(), learner, wl, self.engine_for_list(wl), self.lang_name(target),
+                              typed=typed, directions=directions, module_name=wl["name"],
+                              max_words=int(self.settings.get("max_words", 20)),
+                              spoken=self.settings.get("spoken_answers", True)))
 
     # ---- making a list -----------------------------------------------------------
     def handle_new_list(self, message):

@@ -17,6 +17,7 @@ the shared library behind Emkay's teachers.
 
 ## Examples
 
+- "Teach me English", "lær mig tysk", "lær mig dyr på engelsk" – the basic course, theme by theme
 - "New word list in English", "ny gloseliste på tysk" – then type or say the words one by one, and say what each means; "done" when there are no more
 - "New word dog means hund", "ny glose der Hund betyder hund" – one word straight onto the list (typed: "dog, hund" or "dog = hund")
 - "Test me on my words", "hør mig i mine gloser", "gloseforhør"
@@ -63,6 +64,22 @@ On a device with a screen, the word is written while it is said – hearing
 and reading go well together:
 
 <img src="docs/drill.png" alt="The screen during a test: the English word asked, a word remembered together, the Danish word to write in English, and the answer after two tries" width="700">
+
+## The basic course
+
+Everyday words for the little ones, theme by theme: colours, animals, the
+family, food, numbers, school and the body – 70 words. "Teach me English"
+takes the next theme the child doesn't know yet; "lær mig dyr på tysk" the one
+named. A lesson shows a few new words – said in the language being learnt,
+with what they mean – then tests them like a word list: what does it mean,
+**write what you hear** (dictation), and the other way round. A theme is done
+when every word sits, and words come back for review as everywhere.
+
+The course is the same in every language: a word is a concept ("dog"), and
+what it is in each language – with its gender, for the article: *der Hund*,
+*le chien* – is in `locale/<lang>/course_basics.csv`, our own words. So it is an
+English course for a Danish child, a German course for an English child, and a
+Danish course for anyone learning Danish. `course.yaml` has the themes.
 
 ## The dictionary
 

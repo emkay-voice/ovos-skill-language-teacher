@@ -30,6 +30,9 @@ def engine_key(wl: dict) -> str:
 
 
 class Drill(Session):
+    intro = "drill_intro"           # what is said first
+    known_key = "list_known"        # what is said when every word sits
+
     def __init__(self, teacher: Teacher, learner: dict, wordlist: dict, engine: VocabularyEngine,
                  language: str, typed: bool = True, directions: Optional[List[str]] = None,
                  max_words: int = MAX_WORDS, spoken: bool = True, seed: Optional[int] = None):
@@ -75,11 +78,16 @@ class Drill(Session):
                                        answer_mode or self.answer_mode))
 
     # ---- the drill ---------------------------------------------------------
+    def begin(self):
+        """Before the drill: nothing here; a course shows its new words."""
+        yield from ()
+
     def _run(self):
         name = self.learner.get("name", "")
         self.board.clear(self.list["name"])
-        self.say("drill_intro", {"list": self.list["name"], "count": len(self.list["words"]),
-                                 "name": name, "language": self.language})
+        yield from self.begin()
+        self.say(self.intro, {"list": self.list["name"], "count": len(self.list["words"]),
+                              "name": name, "language": self.language})
         for n, direction in enumerate(self.directions):
             words = self.words_for(direction)
             if n:
@@ -104,7 +112,7 @@ class Drill(Session):
         self.display, self.last_problem = p.display, p
         self.board.clear(self.title(p))
         mode = p.data.get("mode", SPEECH)
-        if mode == TYPED and self.spoken:
+        if mode == TYPED and self.spoken and not p.data.get("typed_only"):
             # typed, or said in the target language: the device hears that one
             # answer in it (request_lang) if it can, else the keyboard is there
             mode = EITHER
@@ -152,7 +160,7 @@ class Drill(Session):
         if self.total:
             self.say("summary", {"right": self.right, "total": self.total, "name": name})
         if self.total and self.all_known():
-            self.say("list_known", {"list": self.list["name"], "name": name})
+            self.say(self.known_key, {"list": self.list["name"], "name": name})
         self.say("bye", {"name": name})
 
 

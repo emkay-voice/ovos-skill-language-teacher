@@ -187,6 +187,18 @@ class PanelMixin:
                     return "to_native" in known and bool(known & {"to_target", "to_target_choice"})
                 known.append(r.line("panel_list_known", {"list": wl["name"], "count": len(wl["words"]),
                                                           "known": sum(1 for w in wl["words"] if sits(w))}))
+            courses = {}
+            for key, st in mine.items():                     # list:course-basics-animals-en
+                if key.startswith("list:course-"):
+                    lang = key.rsplit("-", 1)[-1]
+                    courses.setdefault(lang, 0)
+            for lang in courses:
+                target = self.TARGETS.get(lang)
+                if not target:
+                    continue
+                done = sum(1 for m in self.course["modules"] if self.module_known(ln, self.course_module(m, target)))
+                known.append(r.line("panel_course_known", {"language": self.lang_name(target), "known": done,
+                                                            "count": len(self.course["modules"])}))
             grade = f'grade_{ln["grade"]}'
             rows.append({"name": ln["name"], "grade": r.line(grade) if r.has(grade) else ln["grade"],
                          "lists": " · ".join(known)})
