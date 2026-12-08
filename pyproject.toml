@@ -27,6 +27,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# the offline dictionary (CC BY-SA data, 6 MB): "hvad hedder egern på engelsk?"
+dictionary = ["ovos-teacher-data-wiktionary"]
 test = ["pytest"]
 
 [project.urls]

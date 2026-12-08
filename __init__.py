@@ -21,6 +21,7 @@ from ovos_utils.process_utils import RuntimeRequirements
 
 from .drill import Drill, ReadList, same_answer
 from .engines import all_engines
+from .lookup import LookupMixin
 from .panel import PanelMixin
 from .engines.vocabulary import SPEECH, TYPED, Said, VocabularyEngine, alternatives, fold
 from .wordlists import WordLists
@@ -33,7 +34,7 @@ TARGETS = {"ca": "ca-ES", "da": "da-DK", "de": "de-DE", "en": "en-US", "es": "es
            "fr": "fr-FR", "gl": "gl-ES", "it": "it-IT", "nb": "nb-NO", "nl": "nl-NL", "pt": "pt-PT",
            "sv": "sv-SE"}
 
-LANGUAGE_INTENTS = ("drill", "new_list", "add_word", "read_list", "use_list", "pronounce", "spell")
+LANGUAGE_INTENTS = ("drill", "new_list", "add_word", "read_list", "use_list", "pronounce", "spell", "translate")
 
 
 def same_lang(a: str, b: str) -> bool:
@@ -53,8 +54,9 @@ class WordReader(AnswerReader):
         return super().read(utterance, problem)
 
 
-class LanguageTeacherSkill(PanelMixin, TeacherSkill):
+class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
     teacher_id = "language"
+    TARGETS_ALL = list(TARGETS.values())
 
     @classproperty
     def runtime_requirements(self):
