@@ -89,7 +89,8 @@ more kinds of question: **fill the gap** ("Der … ist schwarz.") and, with a
 keyboard, **put the words in order** ("schwarz · Der · ist · Hund"). The
 sentences come from [Tatoeba](https://tatoeba.org) through
 [ovos-teacher-data-tatoeba](https://github.com/emkay-voice/ovos-teacher-data-tatoeba),
-offline, under CC BY 2.0 FR. A word with no sentence just skips them.
+offline, under CC BY 2.0 FR – a package of its own, installed with the
+teacher (about 100 KB). A word with no sentence just skips them.
 
 ## The dictionary
 
