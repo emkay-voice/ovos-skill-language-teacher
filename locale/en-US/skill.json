@@ -1,0 +1,26 @@
+{
+ "skill_id": "ovos-skill-language-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-language-teacher",
+ "package_name": "ovos-skill-language-teacher",
+ "pip_spec": "ovos-skill-language-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Language Teacher",
+ "description": "Tests you on this week's words both ways – the word said with the right voice, the answer said or typed – and tells you how a word is pronounced or spelt.",
+ "examples": [
+  "New word list in German",
+  "New word der Hund means dog",
+  "Test me on my words",
+  "How do you pronounce Eichhörnchen in German?",
+  "How do you spell rhythm?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "language",
+  "vocabulary",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/icon.png"
+}
