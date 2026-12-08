@@ -1,0 +1,93 @@
+# <img src='icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> Language Teacher
+
+> **Concept** – an idea being tried out: built, but not yet used day to day.
+> It may change a lot, or be dropped. Not in the Emkay store yet.
+
+A language teacher by voice. It hears this week's words – "ugens gloser", as
+parents hear them today – both ways: the word said in the language being
+learnt, with that language's own voice, and the answer said in your own; then
+the other way round, with the answer typed. And it tells you how a word is
+pronounced or spelt. Made for [Emkay](https://github.com/emkay-voice/emkay),
+works on any [OpenVoiceOS](https://openvoiceos.org).
+
+It is built on [ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-core),
+the shared library behind Emkay's teachers.
+
+[![Build](https://github.com/emkay-voice/ovos-skill-language-teacher/actions/workflows/publish.yml/badge.svg)](https://github.com/emkay-voice/ovos-skill-language-teacher/actions/workflows/publish.yml)
+
+## Examples
+
+- "New word list in English", "ny gloseliste på tysk" – then type or say the words one by one, and say what each means; "done" when there are no more
+- "New word dog means hund", "ny glose der Hund betyder hund" – one word straight onto the list (typed: "dog, hund" or "dog = hund")
+- "Test me on my words", "hør mig i mine gloser", "gloseforhør"
+- "Read my word list"
+- "Use the list German week 12"
+- "How do you pronounce squirrel?" – said with the English voice, slowly too if you want
+- "How do you spell rhythm?", "hvordan staver man squirrel på engelsk?" – letter by letter, with the letters' names in the word's own language
+- During the test: "hint", "say it again", "I don't know", "stop"
+
+## Two languages at once
+
+The teacher always works with two languages:
+
+- the **teacher's language** – the one the assistant already speaks with you;
+- the **target language** – the one being learnt.
+
+Nothing is tied to Danish and English. A word list knows its two languages,
+and a language's own little facts – its articles (der/die/das), the names of
+its letters – live in `locale/<lang>/`. Each part of a sentence is said with
+its own language's voice: "Hvad betyder" in Danish, "dog" in English.
+
+## How the test goes
+
+1. **The word in the target language** – "Hvad betyder *dog*?" – and you
+   answer in your own language. That works with the listening every device
+   already has.
+2. **The other way** – "Hvad hedder hund på engelsk?" – and you **type** the
+   answer. Typing goes round speech recognition, so it works for every
+   language there is a voice for, and spelling is checked exactly. On Emkay
+   the keyboard opens by itself (on a tablet, its on-screen keyboard, with
+   æ, ø, å, ß and é). With typing turned off, you pick one of two.
+
+A wrong article (*die* Hund), a missing article, a missing umlaut or one
+letter off counts as **nearly**, with a word on what to look at. A word that
+teases comes back at the end of the round; a word that sits – right first
+time twice in a row – comes back less: after 1, 3, 7 and 21 days. When the
+whole list sits, the teacher says so.
+
+On a device with a screen, the word is written while it is said – hearing
+and reading go well together.
+
+## Word lists
+
+Lists are kept on the device, in
+`~/.local/share/ovos-skill-language-teacher/wordlists.json`. A list stands
+on its own (an id, a name, its two languages and its words) and is not tied
+to one learner, so it can be shared later. Several learners each have their
+own progress ("it's Sofie's turn").
+
+Write two meanings with a slash: `hund / vovse`.
+
+## Languages
+
+Teacher's language: Danish and English while the idea is being tried; then
+every Emkay language. Target languages: English and German (and Danish as a
+second language), more to come.
+
+## Settings
+
+| Setting | Default | |
+|---|---|---|
+| `typed_answers` | `true` | The other way round is typed. `false`: pick one of two (a device with no keyboard) |
+| `max_words` | `20` | Words per round |
+| `lists_file` | | Where the word lists are kept |
+
+## Category
+**Education**
+
+## Tags
+#education #language #languages #vocabulary #teacher #kids
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
