@@ -67,15 +67,7 @@ and reading go well together:
 Translations, meanings and other words come from
 [ovos-teacher-data-wiktionary](https://github.com/emkay-voice/ovos-teacher-data-wiktionary):
 words from Wiktionary in every Emkay language, **offline**, 6 MB. It is data
-under CC BY-SA, so it is a package of its own:
-
-```
-pip install ovos-skill-language-teacher[dictionary]
-```
-
-Without it the word lists, the test, pronunciation and spelling all work; asked
-what a word is in another language, the teacher says the dictionary isn't
-installed. Emkay leaves OpenVoiceOS' translation plugins out on purpose: they
+under CC BY-SA, so it is a package of its own, installed with the teacher. Emkay leaves OpenVoiceOS' translation plugins out on purpose: they
 send what is said out of the house.
 
 ## The control panel
