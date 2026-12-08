@@ -56,7 +56,9 @@ time twice in a row – comes back less: after 1, 3, 7 and 21 days. When the
 whole list sits, the teacher says so.
 
 On a device with a screen, the word is written while it is said – hearing
-and reading go well together.
+and reading go well together:
+
+<img src="docs/drill.png" alt="The screen during a test: the English word asked, a word remembered together, the Danish word to write in English, and the answer after two tries" width="700">
 
 ## Word lists
 
