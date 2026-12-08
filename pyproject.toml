@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-language-teacher"
-version = "0.1.0a3"
+version = "0.1.0a4"
 description = "A language teacher by voice: hears this week's words (\"ugens gloser\") both ways – the word said with the right voice, the answer said or typed – and tells you how a word is pronounced or spelt. Made for Emkay, works on any OpenVoiceOS."
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -26,6 +26,7 @@ dependencies = [
     "ovos-workshop>=0.0.15,<10.0.0",
     # the offline dictionary: words from Wiktionary, CC BY-SA data in a package of its own (6 MB)
     "ovos-teacher-data-wiktionary>=0.1.0a1",
+    "ovos-teacher-data-tatoeba>=0.1.0a1",
 ]
 
 [project.optional-dependencies]
