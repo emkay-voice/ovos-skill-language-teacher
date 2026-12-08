@@ -47,7 +47,9 @@ its own language's voice: "Hvad betyder" in Danish, "dog" in English.
    already has.
 2. **The other way** – "Hvad hedder hund på engelsk?" – and you **type** the
    answer. Typing goes round speech recognition, so it works for every
-   language there is a voice for, and spelling is checked exactly. On Emkay
+   language there is a voice for, and spelling is checked exactly. It may also
+   be **said** in that language: the device hears that one answer in it, if it
+   can (pronunciation is not graded). On Emkay
    the keyboard opens by itself (on a tablet, its on-screen keyboard, with
    æ, ø, å, ß and é). With typing turned off, you pick one of two.
 
@@ -113,6 +115,7 @@ there is a voice for works; articles (for "nearly") and the names of the letters
 | Setting | Default | |
 |---|---|---|
 | `typed_answers` | `true` | The other way round is typed. `false`: pick one of two (a device with no keyboard) |
+| `spoken_answers` | `true` | The other way round, the answer may also be said in the language being learnt: the device hears that one answer in it (`request_lang`) if it can |
 | `max_words` | `20` | Words per round |
 | `answer_seconds` | `60` | Time to think before the question is asked again |
 | `show_board` | `true` | The word written on the screen while it is said |

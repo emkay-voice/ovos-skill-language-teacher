@@ -44,5 +44,7 @@
  "language.lang.nb": "Norsk",
  "language.lang.nl": "Hollandsk",
  "language.lang.pt": "Portugisisk",
- "language.lang.sv": "Svensk"
+ "language.lang.sv": "Svensk",
+ "language.spoken_answers": "Svar sagt på målsproget",
+ "language.spoken_answers.hint": "Den anden vej kan svaret også siges – på engelsk, tysk … Emkay lytter på det sprog til netop det svar, hvis enheden kan; ellers skrives det. Udtalen bedømmes ikke."
 }

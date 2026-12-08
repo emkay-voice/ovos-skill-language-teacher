@@ -44,5 +44,7 @@
  "language.lang.nb": "Norvegiera",
  "language.lang.nl": "Nederlandera",
  "language.lang.pt": "Portugesa",
- "language.lang.sv": "Suediera"
+ "language.lang.sv": "Suediera",
+ "language.spoken_answers": "Hizkuntzan esandako erantzunak",
+ "language.spoken_answers.hint": "Alderantziz, erantzuna esan ere egin daiteke – ingelesez, alemanez… Emkayk hizkuntza horretan entzuten du erantzun horretarako, gailuak ahal badu; bestela idatzi egiten da. Ahoskera ez da ebaluatzen."
 }

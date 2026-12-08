@@ -15,7 +15,7 @@ from typing import Optional
 
 from ovos_teacher_core.engine import CHOICE, TEXT, _norm
 from ovos_teacher_core.skill import TeacherSkill
-from ovos_teacher_core.speech import AnswerReader, find_file, in_lang, lang_dir, parts
+from ovos_teacher_core.speech import AnswerReader, find_file, in_lang, lang_dir
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 
@@ -89,20 +89,6 @@ class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
 
     def write_value(self, value, field, lang):
         return str(value) if isinstance(value, Said) else None
-
-    def say(self, text, lang=None, **kwargs):
-        """teacher-core's say, with the punctuation after a word in another
-        language ("Hvad betyder dog?", "Ja, für!") kept with that word, so no
-        voice is asked to say just "?"."""
-        merged = []
-        for t, part_lang in parts(text, lang):
-            lead = re.match(r"^[^\w\s(\"»“'–-]+\s*", t) if merged else None
-            if lead:                               # "!" after "für" goes with "für"
-                merged[-1] = (merged[-1][0] + lead.group().rstrip(), merged[-1][1])
-                t = t[lead.end():]
-            if t.strip():
-                merged.append((t, part_lang or lang or self.lang))
-        return super().say(merged, lang=lang, **kwargs)
 
     # ---- answers -----------------------------------------------------------
     def _teacher(self, lang=None):
@@ -191,7 +177,8 @@ class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
         self.lists.save()
         self.run(Drill(self._teacher(), learner, wl, self.engine_for_list(wl), self.lang_name(wl["target"]),
                        typed=self.settings.get("typed_answers", True),
-                       max_words=int(self.settings.get("max_words", 20))))
+                       max_words=int(self.settings.get("max_words", 20)),
+                       spoken=self.settings.get("spoken_answers", True)))
 
     def handle_read_list(self, message):
         wl = self._list_named(message)

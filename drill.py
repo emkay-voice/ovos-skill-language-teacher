@@ -18,7 +18,7 @@ from ovos_teacher_core import adaptive
 from ovos_teacher_core.engine import TEXT, _norm
 from ovos_teacher_core.lesson import Session, Teacher
 
-from .engines.vocabulary import SPEECH, Said, VocabularyEngine, alternatives
+from .engines.vocabulary import EITHER, SPEECH, TYPED, Said, VocabularyEngine, alternatives
 
 KNOWN_AFTER = 2          # right first time this many times in a row: the word sits
 MAX_WORDS = 20           # words per direction in one drill
@@ -32,12 +32,13 @@ def engine_key(wl: dict) -> str:
 class Drill(Session):
     def __init__(self, teacher: Teacher, learner: dict, wordlist: dict, engine: VocabularyEngine,
                  language: str, typed: bool = True, directions: Optional[List[str]] = None,
-                 max_words: int = MAX_WORDS, seed: Optional[int] = None):
+                 max_words: int = MAX_WORDS, spoken: bool = True, seed: Optional[int] = None):
         super().__init__(teacher, seed)
         self.learner, self.list, self.engine = learner, wordlist, engine
         self.language = language                 # the target language's name, in the teacher's language
         self.directions = directions or ["to_native", "to_target" if typed else "to_target_choice"]
         self.max_words = max_words
+        self.spoken = spoken        # the other way round, the answer may also be said in the target language
         self.key = engine_key(wordlist)
         self.right = self.total = 0
         self.streak = 0
@@ -103,6 +104,10 @@ class Drill(Session):
         self.display, self.last_problem = p.display, p
         self.board.clear(self.title(p))
         mode = p.data.get("mode", SPEECH)
+        if mode == TYPED and self.spoken:
+            # typed, or said in the target language: the device hears that one
+            # answer in it (request_lang) if it can, else the keyboard is there
+            mode = EITHER
         self.answer_mode = mode
         self.answer_lang = self.list["native"] if mode == SPEECH else self.list["target"]
         result, mistake = yield from self.solve(self.engine, p, self.streak)

@@ -264,6 +264,13 @@
      "default": true
     },
     {
+     "name": "spoken_answers",
+     "label": "language.spoken_answers",
+     "hint": "language.spoken_answers.hint",
+     "type": "checkbox",
+     "default": true
+    },
+    {
      "name": "max_words",
      "label": "language.max_words",
      "hint": "language.max_words.hint",
