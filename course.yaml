@@ -17,3 +17,69 @@ modules:
     words: [book, pencil, school, teacher, table, chair, bag, paper, door, window]
   - id: body
     words: [head, hand, foot, eye, nose, mouth, ear, arm, leg, hair]
+
+# A picture for a concept, by its name in the picture pack (ovos-teacher-data-
+# pictures: Twemoji, with Unicode's names). A concept with no clear picture –
+# a mother, a head – has none: a picture of a woman is not "mother".
+pictures:
+  red: red circle
+  blue: blue circle
+  green: green circle
+  yellow: yellow circle
+  black: black circle
+  white: white circle
+  orange: orange circle
+  pink: pink heart
+  purple: purple circle
+  brown: brown circle
+  dog: dog
+  cat: cat
+  horse: horse
+  cow: cow
+  pig: pig
+  bird: bird
+  fish: fish
+  mouse: mouse
+  rabbit: rabbit
+  sheep: ewe
+  baby: baby
+  family: family
+  boy: boy
+  girl: girl
+  apple: red apple
+  bread: bread
+  milk: glass of milk
+  water: droplet
+  cheese: cheese wedge
+  egg: egg
+  banana: banana
+  cake: shortcake
+  ice_cream: soft ice cream
+  carrot: carrot
+  one: "keycap: 1"
+  two: "keycap: 2"
+  three: "keycap: 3"
+  four: "keycap: 4"
+  five: "keycap: 5"
+  six: "keycap: 6"
+  seven: "keycap: 7"
+  eight: "keycap: 8"
+  nine: "keycap: 9"
+  ten: "keycap: 10"
+  book: open book
+  pencil: pencil
+  school: school
+  teacher: teacher
+  chair: chair
+  bag: backpack
+  paper: page facing up
+  door: door
+  window: window
+  hand: raised hand
+  foot: foot
+  eye: eye
+  nose: nose
+  mouth: mouth
+  ear: ear
+  arm: flexed biceps
+  leg: leg

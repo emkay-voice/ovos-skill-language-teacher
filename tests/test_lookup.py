@@ -107,3 +107,28 @@ def test_the_course_with_example_sentences(sentences, monkeypatch):
     assert any(d["lang"] == "en-US" and "I have a red car." in d["utterance"] for d in sentences.spoken)
     assert "gap" in asked and "order" in asked
     assert "1 ud af" not in text and "rigtige" in text
+
+
+def test_the_course_with_pictures(skill, tmp_path, monkeypatch):
+    from test_skill import right_answer
+    d = tmp_path / "pictures"
+    d.mkdir()
+    dog = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle id="dog" r="9"/></svg>'
+    with gzip.open(d / "pictures.tsv.gz", "wt", encoding="utf-8") as f:
+        f.write(f"dog\t🐕\tAnimals & Nature\t{dog}\n")
+    skill.settings["pictures_path"] = str(d)
+    skill._pictures = None
+    lang(monkeypatch, "da-DK")
+    skill.progress.add("Sofie", "g3")
+    asked, boards = [], []
+    skill.show_board = lambda board: boards.append(skill.draw_board(board)) if board else None
+
+    def answer():
+        p = skill._session.last_problem
+        asked.append(p.question)
+        return right_answer(p)
+    skill.wait_for_answer = answer
+    skill.handle_course(Message("x", {"utterance": "lær mig dyr på engelsk", "language": "engelsk"}))
+    assert asked.count("picture") == 1
+    assert "Hvad hedder det her på engelsk?" in said(skill)
+    assert any('<circle id="dog" r="9"/>' in b and "scale(" in b for b in boards)

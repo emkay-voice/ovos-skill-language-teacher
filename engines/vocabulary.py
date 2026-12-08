@@ -33,7 +33,7 @@ from typing import Dict, List, Optional
 from ovos_teacher_core.engine import (BOTH, CHOICE, TEXT, Check, Engine, Level, Param,
                                       Problem, Step, Verdict, _norm)
 
-DIRECTIONS = ["to_native", "to_target", "to_target_choice", "dictation", "gap", "order"]
+DIRECTIONS = ["to_native", "to_target", "to_target_choice", "picture", "dictation", "gap", "order"]
 
 # how an answer is wanted (teacher-core's answer_mode)
 SPEECH, TYPED, EITHER = "speech", "text", "either"
@@ -71,6 +71,7 @@ class VocabularyEngine(Engine):
     levels = [Level("to_native", "g1", {"direction": "to_native"}),
               Level("to_target_choice", "g1", {"direction": "to_target_choice"}),
               Level("to_target", "g2", {"direction": "to_target"}),
+              Level("picture", "g2", {"direction": "picture"}),
               Level("dictation", "g2", {"direction": "dictation"}),
               Level("gap", "g3", {"direction": "gap"}),
               Level("order", "g3", {"direction": "order"})]
@@ -122,6 +123,15 @@ class VocabularyEngine(Engine):
                         data={"word": natives[0], "a": choices[0], "b": choices[1], "mode": EITHER},
                         answer=target, kind=CHOICE, choices=choices,
                         display=f"{natives[0]} → {choices[0]} / {choices[1]}")
+        elif direction == "picture":
+            picture = word.get("picture")
+            if not picture:
+                return None
+            p = Problem(question="picture", data={"mode": TYPED, "typed_only": False},
+                        answer=target, kind=TEXT, accepted=[Said(t, tl) for t in targets[1:]], display="?")
+            p.drawing = {"picture": picture}
+            p.hints = [Step("hint_first_letter", {"letter": Said(self.bare(targets[0])[:1].upper(), tl)}),
+                       Step("hint_letters", {"letters": len(targets[0].replace(" ", ""))})]
         elif direction == "dictation":
             p = Problem(question="dictation", data={"word": target, "mode": TYPED, "typed_only": True},
                         answer=target, kind=TEXT, accepted=[Said(t, tl) for t in targets[1:]], display="?")
