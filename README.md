@@ -99,7 +99,7 @@ big on the screen while the word is shown, and there is one more kind of
 question: the picture, and **"what is this in German?"**, said or typed. Emkay
 can't be tapped yet, so the child names the picture rather than picking one.
 The pictures come from [ovos-teacher-data-pictures](https://github.com/emkay-voice/ovos-teacher-data-pictures)
-(Twemoji, CC BY 4.0, 1 MB); `pictures:` in `course.yaml` says which picture goes
+(Twemoji, CC BY 4.0, 1 MB), installed with the teacher; `pictures:` in `course.yaml` says which picture goes
 with a concept. A mother, a head or hair has none: a picture of a woman is not
 "mother".
 
