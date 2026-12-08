@@ -66,3 +66,14 @@ def test_the_same_word_from_a_seed():
     e = engine(EN, "en-US", [])
     a, b = e.generate("to_native", 7), e.generate("to_native", 7)
     assert a.display == b.display
+
+
+def test_french_elision_and_accents():
+    e = engine([{"target": "l'arbre", "native": "træ"}, {"target": "l'école", "native": "skole"}],
+               "fr-FR", ["le", "la", "les", "l'", "un", "une"])
+    p = ask(e, e.words[0], "to_target")
+    assert e.check(p, "l'arbre").right and e.check(p, "l’arbre").right
+    assert e.check(p, "arbre").mistake == "missing_article"
+    assert e.check(p, "le arbre").mistake == "wrong_article"
+    p = ask(e, e.words[1], "to_target")
+    assert e.check(p, "l'ecole").mistake == "accent"

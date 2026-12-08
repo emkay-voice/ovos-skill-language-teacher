@@ -21,12 +21,17 @@ from ovos_utils.process_utils import RuntimeRequirements
 
 from .drill import Drill, ReadList, same_answer
 from .engines import all_engines
+from .panel import PanelMixin
 from .engines.vocabulary import SPEECH, TYPED, Said, VocabularyEngine, alternatives, fold
 from .wordlists import WordLists
 
-#: target languages so far, by their short code: the teacher's locale has
-#: lang_<code>.voc (how the language is named) and lang_<code>.dialog (its name)
-TARGETS = {"en": "en-US", "de": "de-DE", "da": "da-DK"}
+#: the languages that can be learnt – every Emkay language – by their short
+#: code: the teacher's locale has lang_<code>.voc (how the language is named)
+#: and lang_<code>.dialog (its name). A list can be in any language there is a
+#: voice for, since the words come from the user
+TARGETS = {"ca": "ca-ES", "da": "da-DK", "de": "de-DE", "en": "en-US", "es": "es-ES", "eu": "eu-ES",
+           "fr": "fr-FR", "gl": "gl-ES", "it": "it-IT", "nb": "nb-NO", "nl": "nl-NL", "pt": "pt-PT",
+           "sv": "sv-SE"}
 
 LANGUAGE_INTENTS = ("drill", "new_list", "add_word", "read_list", "use_list", "pronounce", "spell")
 
@@ -48,7 +53,7 @@ class WordReader(AnswerReader):
         return super().read(utterance, problem)
 
 
-class LanguageTeacherSkill(TeacherSkill):
+class LanguageTeacherSkill(PanelMixin, TeacherSkill):
     teacher_id = "language"
 
     @classproperty
@@ -71,6 +76,7 @@ class LanguageTeacherSkill(TeacherSkill):
         self.lists = WordLists(self.settings.get("lists_file") or None)
         for name in LANGUAGE_INTENTS:
             self.register_intent_file(f"{name}.intent", getattr(self, f"handle_{name}"))
+        self.register_panel()
 
     # ---- two languages in one sentence ---------------------------------------
     def say_value(self, value, field, lang):
@@ -173,6 +179,9 @@ class LanguageTeacherSkill(TeacherSkill):
         if not wl["words"]:
             self._say("list_empty", {"list": wl["name"]})
             return
+        self._drill_list(wl)
+
+    def _drill_list(self, wl: dict):
         learner = self._learner()
         if not learner:
             return

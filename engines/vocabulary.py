@@ -117,37 +117,42 @@ class VocabularyEngine(Engine):
 
     # ---- answers -----------------------------------------------------------
     def bare(self, text: str) -> str:
-        """The word without its article: "der Hund" -> "Hund"."""
+        """The word without its article: "der Hund" -> "Hund", "l'arbre" -> "arbre"."""
         t = (text or "").strip()
+        low = t.casefold().replace("’", "'")
         for a in self.articles:
-            if t.casefold().startswith(a + " "):
+            if a.endswith("'") and low.startswith(a) and len(low) > len(a):
+                return t[len(a):].strip()
+            if low.startswith(a + " "):
                 return t[len(a):].strip()
         return t
 
     def article(self, text: str) -> str:
         t = (text or "").strip()
-        return t[:len(t) - len(self.bare(t))].strip().casefold()
+        return t[:len(t) - len(self.bare(t))].strip().casefold().replace("’", "'")
 
     def check(self, problem: Problem, answer) -> Check:
         base = super().check(problem, answer)
         if base.right or answer is None or problem.kind == CHOICE:
             return base
-        given = _norm(answer, TEXT)
+        given = str(answer).strip()
+        said = _norm(given, TEXT)
         for right in [problem.answer, *problem.accepted]:
-            r = _norm(right, TEXT)
+            right = str(right)
             # said, not typed: "det betyder hund" holds the answer
-            if problem.data.get("mode") == SPEECH and re.search(rf"(^|\s){re.escape(r)}($|\s)", given):
+            if problem.data.get("mode") == SPEECH and \
+                    re.search(rf"(^|\s){re.escape(_norm(right, TEXT))}($|\s)", said):
                 return Check(Verdict.RIGHT)
-            g_word, r_word = self.bare(given), self.bare(r)
+            g_word, r_word = _norm(self.bare(given), TEXT), _norm(self.bare(right), TEXT)
             if fold(g_word) != fold(r_word):
                 continue
-            g_art, r_art = self.article(given), self.article(r)
+            g_art, r_art = self.article(given), self.article(right)
             if g_art != r_art:
                 if not r_art and g_word == r_word:
                     return Check(Verdict.RIGHT)               # "the dog" for "dog"
                 return Check(Verdict.NEARLY, "missing_article" if not g_art else "wrong_article")
             if g_word != r_word:
-                return Check(Verdict.NEARLY, "accent")        # "Fuss" for "Fuß", "fur" for "für"
+                return Check(Verdict.NEARLY, "accent")        # "fur" for "für", "ecole" for "école"
         if base.verdict == Verdict.NEARLY:
             return Check(Verdict.NEARLY, base.mistake or "spelling")
         return base

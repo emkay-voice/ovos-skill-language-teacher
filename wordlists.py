@@ -85,8 +85,12 @@ class WordLists:
         wl["words"].append(word)
         return word
 
-    def remove_last(self, wl: dict) -> Optional[dict]:
-        return wl["words"].pop() if wl["words"] else None
+    def delete(self, wl: dict):
+        self.data["lists"].pop(wl["id"], None)
+        cur = self.data.get("current", {})
+        for key in [k for k, v in cur.items() if v == wl["id"]]:
+            del cur[key]
+
 
     def use(self, wl: dict, learner: Optional[str] = None):
         cur = self.data.setdefault("current", {})

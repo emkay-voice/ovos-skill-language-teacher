@@ -60,6 +60,22 @@ and reading go well together:
 
 <img src="docs/drill.png" alt="The screen during a test: the English word asked, a word remembered together, the Danish word to write in English, and the answer after two tries" width="700">
 
+## The control panel
+
+The teacher has a page in the [control panel](https://github.com/OpenVoiceOS/ovos-control-panel)
+(Everyday → Language Teacher). Typing twenty words by voice gets old; on the
+page a list is written or pasted, one word per line – `der Hund = hund`,
+`l'arbre = træ`, `dog / doggy` for two meanings.
+
+- **The lists**: the one in use and the others, with their languages and words.
+  Use one, rename it, start a test on the device ("Test now"), download it as
+  CSV, or delete it (with the learners' progress on it).
+- **The list in use**, to change: its name, its language and its words.
+- **A new list**.
+- **The learners**, with how many words of each list have stuck.
+- **Settings** (under Advanced): typed answers, words per round, time to
+  think, writing on the screen.
+
 ## Word lists
 
 Lists are kept on the device, in
@@ -73,8 +89,11 @@ Write two meanings with a slash: `hund / vovse`.
 ## Languages
 
 Teacher's language: Danish and English while the idea is being tried; then
-every Emkay language. Target languages: English and German (and Danish as a
-second language), more to come.
+every Emkay language. Target languages: every Emkay language – Catalan,
+Danish, Dutch, English, French, Galician, German, Italian, Basque, Norwegian,
+Portuguese, Spanish and Swedish. The words come from the list, so any language
+there is a voice for works; articles (for "nearly") and the names of the letters
+(for spelling) are there for most of them.
 
 ## Settings
 
@@ -82,6 +101,8 @@ second language), more to come.
 |---|---|---|
 | `typed_answers` | `true` | The other way round is typed. `false`: pick one of two (a device with no keyboard) |
 | `max_words` | `20` | Words per round |
+| `answer_seconds` | `60` | Time to think before the question is asked again |
+| `show_board` | `true` | The word written on the screen while it is said |
 | `lists_file` | | Where the word lists are kept |
 
 ## Category
