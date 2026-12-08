@@ -181,7 +181,7 @@ def test_every_text_in_every_language():
     from os.path import dirname, join
     import ovos_skill_language_teacher as pkg
     root = join(dirname(pkg.__file__), "locale")
-    own = {"articles.voc", "letters.value"}
+    own = {"articles.voc", "letters.value", "genders.value"}
     en = set(os.listdir(join(root, "en-US"))) - own
 
     def fields(lang, name):

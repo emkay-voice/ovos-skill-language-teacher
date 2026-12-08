@@ -24,6 +24,8 @@ the shared library behind Emkay's teachers.
 - "Use the list German week 12"
 - "How do you pronounce squirrel?" – said with the English voice, slowly too if you want
 - "How do you spell rhythm?", "hvordan staver man squirrel på engelsk?" – letter by letter, with the letters' names in the word's own language
+- "What is squirrel in German?", "hvad hedder egern på engelsk?" – from the offline dictionary, with the article where the language has one (*das Eichhörnchen*), then "shall I put it on your word list?"
+- "What does ubiquitous mean?", "hvad betyder squirrel?", "andre ord for glad" – answered when the word is in the dictionary, else left to Wikipedia and friends
 - During the test: "hint", "say it again", "I don't know", "stop"
 
 ## Two languages at once
@@ -59,6 +61,22 @@ On a device with a screen, the word is written while it is said – hearing
 and reading go well together:
 
 <img src="docs/drill.png" alt="The screen during a test: the English word asked, a word remembered together, the Danish word to write in English, and the answer after two tries" width="700">
+
+## The dictionary
+
+Translations, meanings and other words come from
+[ovos-teacher-data-wiktionary](https://github.com/emkay-voice/ovos-teacher-data-wiktionary):
+words from Wiktionary in every Emkay language, **offline**, 6 MB. It is data
+under CC BY-SA, so it is a package of its own:
+
+```
+pip install ovos-skill-language-teacher[dictionary]
+```
+
+Without it the word lists, the test, pronunciation and spelling all work; asked
+what a word is in another language, the teacher says the dictionary isn't
+installed. Emkay leaves OpenVoiceOS' translation plugins out on purpose: they
+send what is said out of the house.
 
 ## The control panel
 
