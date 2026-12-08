@@ -162,6 +162,10 @@ there is a voice for works; articles (for "nearly") and the names of the letters
 | `sentences_path` | | Example sentences from another folder than the installed package |
 | `pictures_path` | | Pictures from another folder than the installed package |
 
+## Guide for teachers and parents
+
+[docs/guide](docs/guide/README.md) – how a lesson goes, word lists and the control panel, the board as Emkay shows it, the basic course with every word in every language, its picture and example sentences, every kind of question as the teacher asks it, what to say, and a worksheet per theme – also as a [PDF](docs/guide/emkay-language-teacher-guide.pdf). Made from the teacher itself by `tools/make_guide.py`.
+
 ## Category
 **Education**
 

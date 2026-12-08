@@ -32,7 +32,8 @@ girl,niña,f
 apple,manzana,f
 bread,pan,m
 milk,leche,f
-water,agua,f
+# "el agua": feminine, but "el" before a stressed a – so it takes the article of "m"
+water,agua,m
 cheese,queso,m
 egg,huevo,m
 banana,plátano,m
