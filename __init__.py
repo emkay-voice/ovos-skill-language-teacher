@@ -21,6 +21,7 @@ from ovos_utils.process_utils import RuntimeRequirements
 
 from .course import CourseLesson, course_list, load_course, module_named, next_module, read_words
 from .drill import Drill, ReadList, engine_key, same_answer
+from .sentences import Sentences
 from .engines import all_engines
 from .lookup import LookupMixin
 from .panel import PanelMixin
@@ -209,6 +210,12 @@ class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
             self._course = load_course(join(dirname(__file__), "course.yaml"))
         return self._course
 
+    @property
+    def sentences(self) -> Sentences:
+        if getattr(self, "_sentences", None) is None:
+            self._sentences = Sentences(self.settings.get("sentences_path") or None)
+        return self._sentences
+
     def course_words(self, lang: str) -> dict:
         d = lang_dir(join(self.res_dir, "locale"), lang)
         path = find_file(d, f"course_{self.course['id']}.csv") if d else None
@@ -249,11 +256,16 @@ class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
             self._say("course_done", {"language": self.lang_name(target), "name": learner["name"]})
             return
         wl = self.course_module(module, target)
+        for w in wl["words"]:                        # an example sentence each, when the data is there
+            example = self.sentences.example(w["word"], target, self.lang)
+            if example:
+                w["example"] = example
         if not wl["words"]:
             self._say("language_unknown", {"languages": self.lang_name(target)})
             return
         typed = self.settings.get("typed_answers", True)
-        directions = ["to_native", "dictation", "to_target"] if typed else ["to_native", "to_target_choice"]
+        directions = ["to_native", "dictation", "gap", "to_target", "order"] if typed \
+            else ["to_native", "gap", "to_target_choice"]
         self.run(CourseLesson(self._teacher(), learner, wl, self.engine_for_list(wl), self.lang_name(target),
                               typed=typed, directions=directions, module_name=wl["name"],
                               max_words=int(self.settings.get("max_words", 20)),

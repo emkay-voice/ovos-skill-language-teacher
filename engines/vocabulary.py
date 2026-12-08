@@ -17,16 +17,23 @@ Three ways of asking (the levels):
   keyboard).
 * ``dictation`` – the word is said in the target language and typed in it:
   "write what you hear". Always typed, and nothing on the screen gives it away.
+* ``gap`` – a sentence with the word left out ("The … is black."), and the word
+  is the answer; ``order`` – the sentence's words mixed up, and the sentence is
+  the answer. Both need the word's example: ``word["example"]`` =
+  (sentence in the target language, the same in the native one) – data the
+  teacher gives, from wherever it has it.
 """
 import random
 import re
 import unicodedata
+
+from ..sentences import gap as make_gap, scrambled
 from typing import Dict, List, Optional
 
 from ovos_teacher_core.engine import (BOTH, CHOICE, TEXT, Check, Engine, Level, Param,
                                       Problem, Step, Verdict, _norm)
 
-DIRECTIONS = ["to_native", "to_target", "to_target_choice", "dictation"]
+DIRECTIONS = ["to_native", "to_target", "to_target_choice", "dictation", "gap", "order"]
 
 # how an answer is wanted (teacher-core's answer_mode)
 SPEECH, TYPED, EITHER = "speech", "text", "either"
@@ -64,7 +71,9 @@ class VocabularyEngine(Engine):
     levels = [Level("to_native", "g1", {"direction": "to_native"}),
               Level("to_target_choice", "g1", {"direction": "to_target_choice"}),
               Level("to_target", "g2", {"direction": "to_target"}),
-              Level("dictation", "g2", {"direction": "dictation"})]
+              Level("dictation", "g2", {"direction": "dictation"}),
+              Level("gap", "g3", {"direction": "gap"}),
+              Level("order", "g3", {"direction": "order"})]
 
     def __init__(self, words: Optional[List[Dict]] = None, target_lang: str = "", native_lang: str = "",
                  articles: Optional[List[str]] = None):
@@ -118,6 +127,30 @@ class VocabularyEngine(Engine):
                         answer=target, kind=TEXT, accepted=[Said(t, tl) for t in targets[1:]], display="?")
             p.hints = [Step("hint_first_letter", {"letter": Said(self.bare(targets[0])[:1].upper(), tl)}),
                        Step("hint_letters", {"letters": len(targets[0].replace(" ", ""))})]
+        elif direction in ("gap", "order"):
+            example = word.get("example")
+            if not example:
+                return None
+            sentence, meaning = example
+            if direction == "gap":
+                found = make_gap(sentence, self.bare(targets[0]))
+                if not found:
+                    return None
+                gapped, form = found
+                p = Problem(question="gap", data={"gap": Said(gapped, tl), "meaning": meaning, "mode": TYPED,
+                                                  "typed_only": False},
+                            answer=Said(form, tl), kind=TEXT, accepted=[Said(self.bare(targets[0]), tl)],
+                            display=gapped)
+                p.hints = [Step("hint_meaning", {"meaning": meaning}),
+                           Step("hint_first_letter", {"letter": Said(form[:1].upper(), tl)})]
+            else:
+                mixed = scrambled(sentence, data.get("rng") or random.Random(0))
+                right = re.sub(r"[.!?¡¿]+", "", sentence).strip()
+                p = Problem(question="order", data={"words": Said(", ".join(mixed), tl), "meaning": meaning,
+                                                    "mode": TYPED, "typed_only": True},
+                            answer=Said(right, tl), kind=TEXT, display=" · ".join(mixed))
+                p.hints = [Step("hint_meaning", {"meaning": meaning}),
+                           Step("hint_first_word", {"word": Said(right.split()[0], tl)})]
         else:
             return None
         p.data.update({"target": target, "native": natives[0]})

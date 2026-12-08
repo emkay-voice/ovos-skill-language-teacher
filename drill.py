@@ -41,6 +41,7 @@ class Drill(Session):
         self.language = language                 # the target language's name, in the teacher's language
         self.directions = directions or ["to_native", "to_target" if typed else "to_target_choice"]
         self.max_words = max_words
+        self.limits = {"gap": 3, "order": 2}      # sentences take longer: a few of them a time
         self.spoken = spoken        # the other way round, the answer may also be said in the target language
         self.key = engine_key(wordlist)
         self.right = self.total = 0
@@ -64,8 +65,10 @@ class Drill(Session):
         words = [w for w in self.list["words"]
                  if not self.known(direction, w) or adaptive.review_due(self._state(direction, w), now)]
         words = words or list(self.list["words"])
+        if direction in ("gap", "order"):
+            words = [w for w in words if w.get("example")]
         self.rng.shuffle(words)
-        return words[:self.max_words]
+        return words[:min(self.max_words, self.limits.get(direction, self.max_words))]
 
     def all_known(self) -> bool:
         return all(self.known(d, w) for d in self.directions for w in self.list["words"])
@@ -90,6 +93,8 @@ class Drill(Session):
                               "name": name, "language": self.language})
         for n, direction in enumerate(self.directions):
             words = self.words_for(direction)
+            if direction in ("gap", "order") and not words:
+                continue                    # no sentences for these words: the round is skipped
             if n:
                 self.board.clear(self.list["name"])
                 self.say("drill_" + direction, {"language": self.language})
@@ -107,7 +112,9 @@ class Drill(Session):
         others = [w for w in self.list["words"] if w is not word]
         p = self.engine.problem_for({"word": word, "direction": direction,
                                      "other": self.rng.choice(others) if others else None,
-                                     "flip": self.rng.random() < 0.5})
+                                     "flip": self.rng.random() < 0.5, "rng": self.rng})
+        if p is None:                       # no sentence for it: nothing to ask
+            return adaptive.RIGHT
         p.data["language"] = self.language
         self.display, self.last_problem = p.display, p
         self.board.clear(self.title(p))
