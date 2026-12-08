@@ -1,0 +1,5 @@
+comment (on prononce|prononce-t-on) {word}
+comment se prononce {word}
+prononce {word}
+comment se prononce {word} en {language}
+dis {word} lentement

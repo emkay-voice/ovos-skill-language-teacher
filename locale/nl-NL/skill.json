@@ -1,0 +1,26 @@
+{
+ "skill_id": "ovos-skill-language-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-language-teacher",
+ "package_name": "ovos-skill-language-teacher",
+ "pip_spec": "ovos-skill-language-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Taalleraar",
+ "description": "Overhoort de woordjes van de week in beide richtingen – het woord gezegd met de juiste stem, het antwoord gezegd of getypt – en vertelt hoe je een woord uitspreekt of schrijft.",
+ "examples": [
+  "Nieuwe woordenlijst in het Engels",
+  "Nieuw woord dog betekent hond",
+  "Overhoor mijn woordjes",
+  "Hoe spreek je squirrel uit?",
+  "Hoe schrijf je ritme?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "language",
+  "vocabulary",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/icon.png"
+}
