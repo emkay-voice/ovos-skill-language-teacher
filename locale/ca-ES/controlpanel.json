@@ -44,5 +44,7 @@
  "language.lang.nb": "Noruec",
  "language.lang.nl": "Neerlandès",
  "language.lang.pt": "Portuguès",
- "language.lang.sv": "Suec"
+ "language.lang.sv": "Suec",
+ "language.spoken_answers": "Respostes dites en la llengua",
+ "language.spoken_answers.hint": "Al revés, la resposta també es pot dir – en anglès, en alemany… L'Emkay escolta en aquella llengua per a aquella resposta si el dispositiu pot; si no, s'escriu. No es puntua la pronúncia."
 }

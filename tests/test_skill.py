@@ -94,7 +94,7 @@ def test_the_drill_both_ways_in_two_voices(skill, monkeypatch):
     english = [d["utterance"] for d in skill.spoken if d["lang"] == "en-US"]
     assert {"dog", "cat", "house"} <= {e.strip("?.!") for e in english}   # "Hvad betyder dog?" – dog in English
     assert all(any(c.isalnum() for c in d["utterance"]) for d in skill.spoken)   # never just "?"
-    typed = [d for d in skill.spoken if d.get("answer_mode") == "text"]
+    typed = [d for d in skill.spoken if d.get("answer_mode") == "either"]
     assert len(typed) == 3 and all(d["request_lang"] == "en-US" and d["expect_response"] for d in typed)
     spoken = [d for d in skill.spoken if d["expect_response"] and "answer_mode" not in d]
     assert len(spoken) == 3 and not any("request_lang" in d for d in spoken)

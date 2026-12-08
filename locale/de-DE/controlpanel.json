@@ -44,5 +44,7 @@
  "language.lang.nb": "Norwegisch",
  "language.lang.nl": "Niederländisch",
  "language.lang.pt": "Portugiesisch",
- "language.lang.sv": "Schwedisch"
+ "language.lang.sv": "Schwedisch",
+ "language.spoken_answers": "Antworten in der Sprache sprechen",
+ "language.spoken_answers.hint": "Andersherum darf die Antwort auch gesagt werden – auf Englisch, Französisch … Emkay hört für diese eine Antwort in der Sprache zu, wenn das Gerät es kann; sonst wird getippt. Die Aussprache wird nicht bewertet."
 }

@@ -44,5 +44,7 @@
  "language.lang.nb": "Noors",
  "language.lang.nl": "Nederlands",
  "language.lang.pt": "Portugees",
- "language.lang.sv": "Zweeds"
+ "language.lang.sv": "Zweeds",
+ "language.spoken_answers": "Antwoorden in de taal zeggen",
+ "language.spoken_answers.hint": "Andersom mag het antwoord ook gezegd worden – in het Engels, Duits… Emkay luistert voor dat ene antwoord in die taal als het apparaat dat kan; anders wordt het getypt. De uitspraak wordt niet beoordeeld."
 }
