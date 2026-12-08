@@ -1,0 +1,296 @@
+{
+ "controlpanel": 1,
+ "id": "language-teacher",
+ "title": "language.title",
+ "group": "everyday",
+ "order": 63,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.teacher.language.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "language.intro"
+  },
+  {
+   "type": "list",
+   "query": "ovos.teacher.language.lists",
+   "key": "id",
+   "title": "{name}",
+   "text": "{languages}",
+   "meta": "language.list.meta",
+   "empty": "language.lists.empty",
+   "refresh": 30,
+   "rename": {
+    "field": "name",
+    "send": "ovos.teacher.language.lists.rename",
+    "max_length": 80,
+    "label": "common.rename"
+   },
+   "actions": [
+    {
+     "label": "language.use",
+     "send": "ovos.teacher.language.lists.use",
+     "when": "!current"
+    },
+    {
+     "label": "language.drill",
+     "send": "ovos.teacher.language.lists.drill",
+     "done": "language.drill.done"
+    },
+    {
+     "label": "common.download",
+     "download": "ovos.teacher.language.lists.export",
+     "file": {
+      "data": "csv",
+      "name": "{file}.csv",
+      "type": "text/csv"
+     }
+    },
+    {
+     "label": "common.delete",
+     "send": "ovos.teacher.language.lists.delete",
+     "confirm": "language.delete.sure"
+    }
+   ],
+   "split": {
+    "by": "current",
+    "true": "language.lists.current",
+    "false": "language.lists.other"
+   }
+  },
+  {
+   "type": "form",
+   "heading": "language.edit",
+   "query": "ovos.teacher.language.list.read",
+   "save": {
+    "send": "ovos.teacher.language.list.save"
+   },
+   "fields": [
+    {
+     "name": "name",
+     "label": "language.name",
+     "type": "text",
+     "max_length": 80
+    },
+    {
+     "name": "target",
+     "label": "language.target",
+     "type": "select",
+     "default": "en-US",
+     "options": [
+      {
+       "value": "ca-ES",
+       "label": "language.lang.ca"
+      },
+      {
+       "value": "da-DK",
+       "label": "language.lang.da"
+      },
+      {
+       "value": "de-DE",
+       "label": "language.lang.de"
+      },
+      {
+       "value": "en-US",
+       "label": "language.lang.en"
+      },
+      {
+       "value": "es-ES",
+       "label": "language.lang.es"
+      },
+      {
+       "value": "eu-ES",
+       "label": "language.lang.eu"
+      },
+      {
+       "value": "fr-FR",
+       "label": "language.lang.fr"
+      },
+      {
+       "value": "gl-ES",
+       "label": "language.lang.gl"
+      },
+      {
+       "value": "it-IT",
+       "label": "language.lang.it"
+      },
+      {
+       "value": "nb-NO",
+       "label": "language.lang.nb"
+      },
+      {
+       "value": "nl-NL",
+       "label": "language.lang.nl"
+      },
+      {
+       "value": "pt-PT",
+       "label": "language.lang.pt"
+      },
+      {
+       "value": "sv-SE",
+       "label": "language.lang.sv"
+      }
+     ]
+    },
+    {
+     "name": "words",
+     "label": "language.words.label",
+     "hint": "language.words.hint",
+     "type": "lines",
+     "max_length": 2000
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "language.new",
+   "save": {
+    "send": "ovos.teacher.language.list.new",
+    "label": "language.new.save"
+   },
+   "fields": [
+    {
+     "name": "name",
+     "label": "language.name",
+     "hint": "language.name.hint",
+     "type": "text",
+     "max_length": 80
+    },
+    {
+     "name": "target",
+     "label": "language.target",
+     "type": "select",
+     "default": "en-US",
+     "options": [
+      {
+       "value": "ca-ES",
+       "label": "language.lang.ca"
+      },
+      {
+       "value": "da-DK",
+       "label": "language.lang.da"
+      },
+      {
+       "value": "de-DE",
+       "label": "language.lang.de"
+      },
+      {
+       "value": "en-US",
+       "label": "language.lang.en"
+      },
+      {
+       "value": "es-ES",
+       "label": "language.lang.es"
+      },
+      {
+       "value": "eu-ES",
+       "label": "language.lang.eu"
+      },
+      {
+       "value": "fr-FR",
+       "label": "language.lang.fr"
+      },
+      {
+       "value": "gl-ES",
+       "label": "language.lang.gl"
+      },
+      {
+       "value": "it-IT",
+       "label": "language.lang.it"
+      },
+      {
+       "value": "nb-NO",
+       "label": "language.lang.nb"
+      },
+      {
+       "value": "nl-NL",
+       "label": "language.lang.nl"
+      },
+      {
+       "value": "pt-PT",
+       "label": "language.lang.pt"
+      },
+      {
+       "value": "sv-SE",
+       "label": "language.lang.sv"
+      }
+     ]
+    },
+    {
+     "name": "words",
+     "label": "language.words.label",
+     "hint": "language.words.hint",
+     "type": "lines",
+     "max_length": 2000
+    }
+   ],
+   "query": "ovos.teacher.language.list.blank"
+  },
+  {
+   "type": "list",
+   "heading": "language.learners",
+   "query": "ovos.teacher.language.learners",
+   "key": "name",
+   "title": "{name}",
+   "text": "{grade}",
+   "meta": "language.learner.meta",
+   "empty": "language.learners.empty",
+   "refresh": 30
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "common.stop",
+     "send": "ovos.teacher.language.stop",
+     "answer": false,
+     "privileged": false
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "language.settings",
+   "advanced": true,
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "typed_answers",
+     "label": "language.typed_answers",
+     "hint": "language.typed_answers.hint",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "max_words",
+     "label": "language.max_words",
+     "hint": "language.max_words.hint",
+     "type": "number",
+     "default": 20,
+     "min": 5,
+     "max": 50,
+     "step": 1
+    },
+    {
+     "name": "answer_seconds",
+     "label": "language.answer_seconds",
+     "hint": "language.answer_seconds.hint",
+     "type": "number",
+     "default": 60,
+     "min": 20,
+     "max": 300,
+     "step": 10
+    },
+    {
+     "name": "show_board",
+     "label": "language.show_board",
+     "hint": "language.show_board.hint",
+     "type": "checkbox",
+     "default": true
+    }
+   ]
+  }
+ ]
+}
