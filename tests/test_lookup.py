@@ -73,3 +73,37 @@ def test_meaning_and_other_words_in_the_common_query(words, monkeypatch):
     assert words.answer_question("hvad er klokken") is None
     lang(monkeypatch, "en-US")
     assert "joy" in words.answer_question("what does happy mean")["answer"]
+
+
+@pytest.fixture
+def sentences(skill, tmp_path):
+    d = tmp_path / "tatoeba"
+    d.mkdir()
+    sets = [(1, "en", "The dog is black."), (1, "da", "Hunden er sort."), (1, "de", "Der Hund ist schwarz."),
+            (2, "en", "I have a red car."), (2, "da", "Jeg har en rød bil."), (2, "de", "Ich habe ein rotes Auto.")]
+    with gzip.open(d / "sets.tsv.gz", "wt", encoding="utf-8") as f:
+        f.writelines(f"{s}\t{lang}\t{s}{lang}\t{t}\n" for s, lang, t in sets)
+    with gzip.open(d / "words.tsv.gz", "wt", encoding="utf-8") as f:
+        f.write("en\tdog\t1\nen\tred\t2\nde\thund\t1\nde\trot\t2\nda\thund\t1\nda\trød\t2\n")
+    skill.settings["sentences_path"] = str(d)
+    skill._sentences = None
+    return skill
+
+
+def test_the_course_with_example_sentences(sentences, monkeypatch):
+    from test_skill import right_answer
+    lang(monkeypatch, "da-DK")
+    sentences.progress.add("Sofie", "g3")
+    asked = []
+
+    def answer():
+        p = sentences._session.last_problem
+        asked.append(p.question)
+        return right_answer(p)
+    sentences.wait_for_answer = answer
+    sentences.handle_course(Message("x", {"utterance": "lær mig engelsk", "language": "engelsk"}))
+    text = said(sentences)
+    assert "For eksempel" in text and "Jeg har en rød bil." in text
+    assert any(d["lang"] == "en-US" and "I have a red car." in d["utterance"] for d in sentences.spoken)
+    assert "gap" in asked and "order" in asked
+    assert "1 ud af" not in text and "rigtige" in text

@@ -10,8 +10,9 @@ writing it fourteen times.
 
 A lesson takes the next module the learner doesn't know yet (or the one asked
 for): first the new words are shown – said in the target language, with what
-they mean – then they are tested like a word list, both ways and as dictation
-("write what you hear"). A word sits when it is right first time twice in a
+they mean, and an example sentence when the sentences data is there – then
+they are tested like a word list: both ways, as dictation ("write what you
+hear"), the word missing from a sentence, and a sentence's words mixed up. A word sits when it is right first time twice in a
 row each way; the module is done when every word sits, and words come back
 for review after 1, 3, 7 and 21 days, as everywhere in teacher-core.
 """
@@ -23,7 +24,7 @@ import yaml
 from .drill import Drill
 from .engines.vocabulary import Said, alternatives
 
-DIRECTIONS = ["to_native", "dictation", "to_target"]
+DIRECTIONS = ["to_native", "dictation", "gap", "to_target", "order"]
 NEW_AT_ONCE = 6          # words shown in one lesson; the rest of a module comes next time
 
 
@@ -53,7 +54,8 @@ def course_list(course: dict, module: dict, target: str, native: str, target_wor
     for cid in module["words"]:
         if cid in target_words and cid in native_words:
             tw, tg = target_words[cid]
-            words.append({"target": with_article(tw, tg, target), "native": native_words[cid][0], "concept": cid})
+            words.append({"target": with_article(tw, tg, target), "native": native_words[cid][0], "concept": cid,
+                          "word": tw})
     return {"id": f"course-{course['id']}-{module['id']}-{target.split('-')[0].lower()}",
             "name": name, "target": target, "native": native, "words": words, "course": True}
 
@@ -88,6 +90,9 @@ class CourseLesson(Drill):
                 target = Said(alternatives(w["target"])[0], self.list["target"])
                 self.board.clear(str(target))
                 self.say("course_show_word", {"target": target, "native": alternatives(w["native"])[0]})
+                if w.get("example"):
+                    sentence, meaning = w["example"]
+                    self.say("course_example", {"sentence": Said(sentence, self.list["target"]), "meaning": meaning})
             self.board.clear(self.module_name)
         yield from ()
 

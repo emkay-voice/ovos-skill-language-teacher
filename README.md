@@ -81,6 +81,16 @@ what it is in each language – with its gender, for the article: *der Hund*,
 English course for a Danish child, a German course for an English child, and a
 Danish course for anyone learning Danish. `course.yaml` has the themes.
 
+## Example sentences
+
+With a word comes a short sentence that uses it, in the language being learnt
+and in the child's own: *Der Hund ist schwarz.* – Hunden er sort. Then two
+more kinds of question: **fill the gap** ("Der … ist schwarz.") and, with a
+keyboard, **put the words in order** ("schwarz · Der · ist · Hund"). The
+sentences come from [Tatoeba](https://tatoeba.org) through
+[ovos-teacher-data-tatoeba](https://github.com/emkay-voice/ovos-teacher-data-tatoeba),
+offline, under CC BY 2.0 FR. A word with no sentence just skips them.
+
 ## The dictionary
 
 Translations, meanings and other words come from
@@ -137,6 +147,7 @@ there is a voice for works; articles (for "nearly") and the names of the letters
 | `answer_seconds` | `60` | Time to think before the question is asked again |
 | `show_board` | `true` | The word written on the screen while it is said |
 | `lists_file` | | Where the word lists are kept |
+| `sentences_path` | | Example sentences from another folder than the installed package |
 
 ## Category
 **Education**
