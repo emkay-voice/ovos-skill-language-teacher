@@ -69,7 +69,7 @@ and reading go well together:
 
 Everyday words for the little ones, theme by theme: colours, animals, the
 family, food, numbers, school and the body – 70 words. "Teach me English"
-takes the next theme the child doesn't know yet; "lær mig dyr på tysk" the one
+takes the next theme you don't know yet; "lær mig dyr på tysk" the one
 named. A lesson shows a few new words – said in the language being learnt,
 with what they mean – then tests them like a word list: what does it mean,
 **write what you hear** (dictation), and the other way round. A theme is done
@@ -78,13 +78,13 @@ when every word sits, and words come back for review as everywhere.
 The course is the same in every language: a word is a concept ("dog"), and
 what it is in each language – with its gender, for the article: *der Hund*,
 *le chien* – is in `locale/<lang>/course_basics.csv`, our own words. So it is an
-English course for a Danish child, a German course for an English child, and a
+English course for a Dane, a German course for an English speaker, and a
 Danish course for anyone learning Danish. `course.yaml` has the themes.
 
 ## Example sentences
 
 With a word comes a short sentence that uses it, in the language being learnt
-and in the child's own: *Der Hund ist schwarz.* – Hunden er sort. Then two
+and in your own: *Der Hund ist schwarz.* – Hunden er sort. Then two
 more kinds of question: **fill the gap** ("Der … ist schwarz.") and, with a
 keyboard, **put the words in order** ("schwarz · Der · ist · Hund"). The
 sentences come from [Tatoeba](https://tatoeba.org) through
@@ -97,7 +97,7 @@ teacher (about 100 KB). A word with no sentence just skips them.
 A word with a clear picture – a dog, a red apple, the number three – shows it
 big on the screen while the word is shown, and there is one more kind of
 question: the picture, and **"what is this in German?"**, said or typed. Emkay
-can't be tapped yet, so the child names the picture rather than picking one.
+can't be tapped yet, so you name the picture rather than picking one.
 The pictures come from [ovos-teacher-data-pictures](https://github.com/emkay-voice/ovos-teacher-data-pictures)
 (Twemoji, CC BY 4.0, 1 MB), installed with the teacher; `pictures:` in `course.yaml` says which picture goes
 with a concept. A mother, a head or hair has none: a picture of a woman is not
@@ -149,23 +149,25 @@ Portuguese, Spanish and Swedish. The words come from the list, so any language
 there is a voice for works; articles (for "nearly") and the names of the letters
 (for spelling) are there for most of them.
 
-## Keeping children safe, and calm mode
+## Safe and calm
 
 Like every Emkay teacher, it is built on
 [ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-core), and so
-it has teacher-core's **safety layer**, which can't be turned off. If a child
+it has teacher-core's **safety layer**, which can't be turned off. If someone
 tells something serious – someone hurts them, they are afraid at home, they
 are being bullied, they want to hurt themselves – in the middle of a lesson
 too, the teacher answers calmly and kindly, never asks about it and never
-promises to keep it a secret, points to a grown-up the child feels safe with,
-gives the children's helpline of the child's country and the emergency
+promises to keep it a secret, points to a grown-up they feel safe with,
+gives the country's children's helpline and the emergency
 number, and stops. Nothing about it is kept – not even where parents can see
 the progress. The texts are not yet reviewed by people who work with
-children. See [teacher-core's docs/safety.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/safety.md).
+children. A grown-up who tells something gets the same answer for now; an
+answer and a helpline for grown-ups is coming ([ovos-teacher-core#41](https://github.com/emkay-voice/ovos-teacher-core/issues/41)).
+See [teacher-core's docs/safety.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/safety.md).
 
-A parent can turn on **calm mode** per learner in the control panel – short
+A grown-up in the home can turn on **calm mode** per learner in the control panel – short
 sentences, the same words each time, the plan said first, more time to answer
-– and **"I need a break"** works for every child. See
+– and **"I need a break"** works for everyone. See
 [teacher-core's docs/calm.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/calm.md).
 
 ## Settings
@@ -189,7 +191,7 @@ sentences, the same words each time, the plan said first, more time to answer
 **Education**
 
 ## Tags
-#education #language #languages #vocabulary #teacher #kids
+#education #language #languages #vocabulary #teacher #family
 
 ## License
 
