@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> Language Teacher
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> Language Teacher
 
 > **Alpha** – built and being tried out, not yet used day to day. It may
 > still change a lot.
@@ -63,7 +63,7 @@ whole list sits, the teacher says so.
 On a device with a screen, the word is written while it is said – hearing
 and reading go well together:
 
-<img src="docs/drill.png" alt="The screen during a test: the English word asked, a word remembered together, the Danish word to write in English, and the answer after two tries" width="700">
+<img src="https://raw.githubusercontent.com/emkay-voice/ovos-skill-language-teacher/main/docs/drill.png" alt="The screen during a test: the English word asked, a word remembered together, the Danish word to write in English, and the answer after two tries" width="700">
 
 ## The basic course
 
@@ -183,7 +183,7 @@ sentences, the same words each time, the plan said first, more time to answer
 
 ## Guide for teachers and parents
 
-[docs/guide](docs/guide/README.md) – how a lesson goes, word lists and the control panel, the board as Emkay shows it, the basic course with every word in every language, its picture and example sentences, every kind of question as the teacher asks it, what to say, and a worksheet per theme – also as a [PDF](docs/guide/emkay-language-teacher-guide.pdf). Made from the teacher itself by `tools/make_guide.py`.
+[docs/guide](https://github.com/emkay-voice/ovos-skill-language-teacher/blob/main/docs/guide/README.md) – how a lesson goes, word lists and the control panel, the board as Emkay shows it, the basic course with every word in every language, its picture and example sentences, every kind of question as the teacher asks it, what to say, and a worksheet per theme – also as a [PDF](https://github.com/emkay-voice/ovos-skill-language-teacher/blob/main/docs/guide/emkay-language-teacher-guide.pdf). Made from the teacher itself by `tools/make_guide.py`.
 
 ## Category
 **Education**
