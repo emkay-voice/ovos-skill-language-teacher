@@ -2,8 +2,18 @@
  "controlpanel": 1,
  "id": "language-teacher",
  "title": "language.title",
- "group": "everyday",
- "order": 63,
+ "group": "learning",
+ "groups": [
+  {
+   "id": "learning",
+   "title": {
+    "key": "nav.group.learning",
+    "label": "Learning"
+   },
+   "order": 8,
+   "level": "everyday"
+  }
+ ],
  "icon": "controlpanel.svg",
  "bus": "ovos.teacher.language.",
  "blocks": [
