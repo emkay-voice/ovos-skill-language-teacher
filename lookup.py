@@ -12,6 +12,8 @@ import re
 from os.path import join
 from typing import List, Optional, Tuple
 
+from ovos_teacher_core.answer import Answer
+
 from .dictionary import Dictionary, short
 from .engines.vocabulary import Said, VocabularyEngine
 
@@ -72,6 +74,24 @@ class LookupMixin:
         return None
 
     # ---- "hvad hedder egern på engelsk?" ---------------------------------------
+    def word_answer(self, title: str, lines: list, conf: float, words: tuple = (), target=None) -> Answer:
+        """A dictionary answer (teacher-core's Answer): the word big on the
+        board with its picture beside it when there is one, and "shall I put it
+        on your word list?" afterwards (then_add_word) – the same from an intent
+        and from common query. ``target`` is (target, native, target_lang)."""
+        picture = None
+        if getattr(self, "pictures", None) is not None and self.pictures.available:
+            # the pictures are named in English ("dog", "red apple")
+            picture = next((self.pictures.svg(w) for w, lang in words
+                            if short(lang) == "en" and self.pictures.svg(w)), None)
+        a = Answer(title, conf=conf, drawing={"picture": picture} if picture else None)
+        for line in lines:
+            a.add(line)
+        if target and short(target[2]) != short(self.lang):
+            a.offer, a.then = "add_to_list_offer", "add_word"
+            a.offer_data = {"target": target[0], "native": target[1], "target_lang": target[2]}
+        return a
+
     def handle_translate(self, message):
         word = self.without_lang(message.data.get("word") or "")
         to_lang = self.lang_in(message.data.get("language") or message.data.get("utterance", ""))
@@ -89,25 +109,27 @@ class LookupMixin:
             self._say("translation_unknown", {"word": word, "language": self.lang_name(to_lang)})
             return
         from_lang, words = found
+        r = self._teacher().renderer
         # the word in the language being learnt with its article ("das Eichhörnchen"),
         # as it goes on a list; the learner's own language as it is said
         first = words[0][0] if short(to_lang) == short(self.lang) else self.with_article(*words[0], to_lang)
-        self._show_word(f"{word} → {first}", to_lang)
-        self._say("translation", {"word": Said(word, from_lang), "answer": Said(first, to_lang),
-                                  "language": self.lang_name(to_lang)})
+        lines = [r.pair("translation", {"word": Said(word, from_lang), "answer": Said(first, to_lang),
+                                        "language": self.lang_name(to_lang)})]
         if len(words) > 1:
-            self._say("translation_also", {"words": Said(", ".join(w for w, _g in words[1:]), to_lang)})
+            lines.append(r.pair("translation_also", {"words": Said(", ".join(w for w, _g in words[1:]), to_lang)}))
         target, native = (first, word) if short(from_lang) == short(self.lang) else (word, words[0][0])
         target_lang = to_lang if short(from_lang) == short(self.lang) else from_lang
-        self.offer_list(target, native, target_lang)
+        self.say_answer(self.word_answer(f"{word} → {first}", lines, CONF_MEANING,
+                                         ((word, from_lang), (words[0][0], to_lang)),
+                                         (target, native, target_lang)))
         if self.gui is not None:
             self.gui.release()
 
-    def offer_list(self, target: str, native: str, target_lang: str):
-        if short(target_lang) == short(self.lang):
-            return
-        if self.ask_yesno(self._teacher().renderer.line("add_to_list_offer")) == "yes":
-            self.add_to_list(target, native, target_lang)
+    def then_add_word(self, data: dict):
+        """Yes to "shall I put it on your word list?"."""
+        d = data.get("offer_data") or {}
+        if d.get("target") and d.get("target_lang"):
+            self.add_to_list(d["target"], d.get("native") or "", d["target_lang"])
 
     def add_to_list(self, target: str, native: str, target_lang: str):
         """On the learner's list in that language – the one in use if it is, else
@@ -150,7 +172,7 @@ class LookupMixin:
                     return m.group(1)
         return None
 
-    def answer_question(self, utterance: str) -> Optional[dict]:
+    def answer_question(self, utterance: str) -> Optional[Answer]:
         if not self.dictionary.available:
             return None
         r = self._teacher().renderer
@@ -161,24 +183,20 @@ class LookupMixin:
             if found:
                 from_lang, words = found
                 native = words[0][0]
-                return {"answer": r.line("meaning", {"word": Said(word, from_lang), "answer": native}),
-                        "conf": CONF_MEANING, "offer": "add_to_list_offer",
-                        "target": word, "native": native, "target_lang": from_lang}
+                return self.word_answer(word, [r.pair("meaning", {"word": Said(word, from_lang), "answer": native})],
+                                        CONF_MEANING, ((word, from_lang), (native, self.lang)),
+                                        (word, native, from_lang))
             if short(self.lang) == "en":
                 for lang in self.word_langs(word):
                     gloss = self.dictionary.meaning(word, lang)
                     if gloss:
-                        return {"answer": r.line("meaning_gloss", {"word": Said(word, lang), "gloss": gloss}),
-                                "conf": CONF_GLOSS}
+                        return self.word_answer(word, [r.pair("meaning_gloss", {"word": Said(word, lang),
+                                                                                "gloss": gloss})], CONF_GLOSS)
             return None
         word = self._template_word(utterance, "synonyms")
         if word:
             others = self.dictionary.synonyms(word, self.lang)
             if others:
-                return {"answer": r.line("synonyms", {"word": word, "words": r.join(others)}), "conf": CONF_SYNONYMS}
+                return self.word_answer(word, [r.pair("synonyms", {"word": word, "words": r.join(others)})],
+                                        CONF_SYNONYMS)
         return None
-
-    def after_answer(self, data: dict):
-        if data.get("target") and data.get("target_lang"):
-            self.add_to_list(data["target"], data["native"], data["target_lang"])
-

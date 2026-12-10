@@ -64,15 +64,15 @@ def test_unknown_words_and_no_dictionary(words, monkeypatch):
 def test_meaning_and_other_words_in_the_common_query(words, monkeypatch):
     lang(monkeypatch, "da-DK")
     qa = words.answer_question("Hvad betyder squirrel?")
-    assert "egern" in qa["answer"] and qa["conf"] >= 0.8 and qa["offer"] == "add_to_list_offer"
-    words.after_answer(qa)
+    assert "egern" in qa.said and qa.conf >= 0.8 and qa.offer == "add_to_list_offer" and qa.then == "add_word"
+    words.after_answer(qa.to_data())
     assert words.lists.current()["words"] == [{"target": "squirrel", "native": "egern"}]
     qa = words.answer_question("andre ord for glad")
-    assert "lykkelig" in qa["answer"]
+    assert "lykkelig" in qa.said and qa.offer is None
     assert words.answer_question("hvad betyder flyvemaskine") is None     # left to Wikipedia
     assert words.answer_question("hvad er klokken") is None
     lang(monkeypatch, "en-US")
-    assert "joy" in words.answer_question("what does happy mean")["answer"]
+    assert "joy" in words.answer_question("what does happy mean").said
 
 
 @pytest.fixture
@@ -132,3 +132,22 @@ def test_the_course_with_pictures(skill, tmp_path, monkeypatch):
     assert asked.count("picture") == 1
     assert "Hvad hedder det her på engelsk?" in said(skill)
     assert any('<circle id="dog" r="9"/>' in b and "scale(" in b for b in boards)
+
+
+def test_a_word_answer_has_its_picture(words, tmp_path, monkeypatch):
+    """teacher-core's Answer: the word on the board with its picture beside it, from an intent."""
+    d = tmp_path / "pictures"
+    d.mkdir()
+    dog = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle id="dog" r="9"/></svg>'
+    with gzip.open(d / "pictures.tsv.gz", "wt", encoding="utf-8") as f:
+        f.write(f"dog\t🐕\tAnimals & Nature\t{dog}\n")
+    words.settings["pictures_path"] = str(d)
+    words._pictures = None
+    lang(monkeypatch, "da-DK")
+    boards = []
+    words.show_board = lambda board: boards.append(words.draw_board(board)) if board else None
+    words.ask_yesno = lambda *a, **k: "no"
+    words.handle_translate(Message("x", {"utterance": "hvad hedder hund på engelsk", "word": "hund",
+                                         "language": "engelsk"}))
+    assert boards and '<circle id="dog" r="9"/>' in boards[-1] and "hund → dog" in boards[-1]
+    assert words.answer_question("Hvad betyder dog?").drawing["picture"] == dog

@@ -22,7 +22,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-    "ovos-teacher-core[skill]>=0.1.0a23",
+    "ovos-teacher-core[skill]>=0.1.0a47",
     "ovos-workshop>=0.0.15,<10.0.0",
     # the offline dictionary: words from Wiktionary, CC BY-SA data in a package of its own (6 MB)
     "ovos-teacher-data-wiktionary>=0.1.0a1",
