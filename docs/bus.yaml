@@ -1,0 +1,24 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+listens:
+  ovos.teacher.language.list.blank:
+    does: 'control panel: an empty word list'
+  ovos.teacher.language.list.new:
+    does: 'control panel: makes a new word list'
+  ovos.teacher.language.list.read:
+    does: 'control panel: one word list'
+  ovos.teacher.language.list.save:
+    does: 'control panel: saves a word list'
+  ovos.teacher.language.lists:
+    does: 'control panel: the word lists'
+  ovos.teacher.language.lists.delete:
+    does: 'control panel: deletes a word list'
+  ovos.teacher.language.lists.drill:
+    does: 'control panel: starts a drill of a word list'
+  ovos.teacher.language.lists.export:
+    does: 'control panel: a word list as a file'
+  ovos.teacher.language.lists.rename:
+    does: 'control panel: renames a word list'
+  ovos.teacher.language.lists.use:
+    does: 'control panel: chooses the word lists the lessons use'
