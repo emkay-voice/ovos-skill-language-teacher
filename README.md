@@ -173,16 +173,36 @@ sentences, the same words each time, the plan said first, more time to answer
 
 ## Settings
 
-| Setting | Default | |
+On the teacher's page in the control panel, or in the file below.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-language-teacher.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
 |---|---|---|
 | `typed_answers` | `true` | The other way round is typed. `false`: pick one of two (a device with no keyboard) |
-| `spoken_answers` | `true` | The other way round, the answer may also be said in the language being learnt: the device hears that one answer in it (`request_lang`) if it can |
-| `max_words` | `20` | Words per round |
-| `answer_seconds` | `60` | Time to think before the question is asked again |
-| `show_board` | `true` | The word written on the screen while it is said |
-| `lists_file` | | Where the word lists are kept |
-| `sentences_path` | | Example sentences from another folder than the installed package |
-| `pictures_path` | | Pictures from another folder than the installed package |
+| `spoken_answers` | `true` | The other way round, the answer may also be said in the language being learnt, if the device can hear it |
+| `max_words` | `20` | Words per round, 5–50 |
+| `answer_seconds` | `60` | How long the teacher waits for an answer before asking again, 20–300 seconds |
+| `show_board` | `true` | The word is written on the screen while it is said |
+| `lists_file` | not set | Another file for the word lists |
+| `sentences_path` | not set | Example sentences from another folder than the installed package |
+| `pictures_path` | not set | Pictures from another folder than the installed package |
+| `dictionary_path` | not set | The dictionary from another folder than the installed package |
+| `learners_file` | not set | Another file for the learners and their progress than the one all the teachers share |
+
+For example, shorter rounds, with the answers picked instead of typed:
+
+```json
+{
+  "max_words": 10,
+  "typed_answers": false
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep
+the rest. Changes work from the next round; restart OpenVoiceOS after changing a file or a folder.
 
 ## Guide for teachers and parents
 
