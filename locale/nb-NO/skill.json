@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Språklærer",
- "description": "Hører deg i ukas gloser begge veier – ordet sagt med riktig stemme, svaret sagt eller skrevet – og forteller hvordan et ord uttales eller staves.",
+ "description": "Hører deg i ukas gloser begge veier – ordet sagt med riktig stemme, svaret sagt eller skrevet – og forteller hvordan et ord uttales eller staves. Tekstene er ennå ikke gjennomgått av fagfolk.",
  "examples": [
   "Ny gloseliste på engelsk",
   "Ny glose dog betyr hund",

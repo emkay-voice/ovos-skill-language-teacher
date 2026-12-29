@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Insegnante di lingue",
- "description": "Interroga i vocaboli della settimana nei due sensi – la parola detta con la voce giusta, la risposta detta o scritta – e dice come si pronuncia o si scrive una parola.",
+ "description": "Interroga i vocaboli della settimana nei due sensi – la parola detta con la voce giusta, la risposta detta o scritta – e dice come si pronuncia o si scrive una parola. I testi non sono ancora stati rivisti da professionisti.",
  "examples": [
   "Nuova lista di vocaboli in inglese",
   "Nuovo vocabolo dog significa cane",

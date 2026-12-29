@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Professor de idiomas",
- "description": "Pergunta o vocabulário da semana nos dois sentidos – a palavra dita com a voz certa, a resposta dita ou escrita – e diz como se pronuncia ou escreve uma palavra.",
+ "description": "Pergunta o vocabulário da semana nos dois sentidos – a palavra dita com a voz certa, a resposta dita ou escrita – e diz como se pronuncia ou escreve uma palavra. Os textos ainda não foram revisados por profissionais.",
  "examples": [
   "Nova lista de vocabulário em inglês",
   "Palavra nova dog significa cachorro",

@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Professor de llengües",
- "description": "Pregunta el vocabulari de la setmana en els dos sentits – la paraula dita amb la veu correcta, la resposta dita o escrita – i diu com es pronuncia o s'escriu una paraula.",
+ "description": "Pregunta el vocabulari de la setmana en els dos sentits – la paraula dita amb la veu correcta, la resposta dita o escrita – i diu com es pronuncia o s'escriu una paraula. Els textos encara no els han revisat professionals.",
  "examples": [
   "Nova llista de vocabulari en anglès",
   "Paraula nova dog vol dir gos",

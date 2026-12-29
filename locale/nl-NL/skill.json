@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Taalleraar",
- "description": "Overhoort de woordjes van de week in beide richtingen – het woord gezegd met de juiste stem, het antwoord gezegd of getypt – en vertelt hoe je een woord uitspreekt of schrijft.",
+ "description": "Overhoort de woordjes van de week in beide richtingen – het woord gezegd met de juiste stem, het antwoord gezegd of getypt – en vertelt hoe je een woord uitspreekt of schrijft. De teksten zijn nog niet nagekeken door vakmensen.",
  "examples": [
   "Nieuwe woordenlijst in het Engels",
   "Nieuw woord dog betekent hond",

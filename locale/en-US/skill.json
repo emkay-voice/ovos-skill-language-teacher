@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Language Teacher",
- "description": "Tests you on this week's words both ways – the word said with the right voice, the answer said or typed – and tells you how a word is pronounced or spelt.",
+ "description": "Tests you on this week's words both ways – the word said with the right voice, the answer said or typed – and tells you how a word is pronounced or spelt. The texts have not been reviewed by professionals yet.",
  "examples": [
   "New word list in German",
   "New word der Hund means dog",
