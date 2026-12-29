@@ -3,6 +3,9 @@
 > **Alpha** – built and being tried out, not yet used day to day. It may
 > still change a lot.
 
+> **Not reviewed by professionals** – none of the texts have been read through
+> by teachers or other professionals yet. Corrections are very welcome as an issue.
+
 A language teacher by voice. It hears this week's words – "ugens gloser", as
 parents hear them today – both ways: the word said in the language being
 learnt, with that language's own voice, and the answer said in your own; then

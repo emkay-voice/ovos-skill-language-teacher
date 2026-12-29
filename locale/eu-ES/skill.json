@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Hizkuntza irakaslea",
- "description": "Asteko hiztegia bi norabideetan galdetzen du – hitza ahots egokiarekin esanda, erantzuna esanda edo idatzita – eta hitz bat nola ahoskatzen edo idazten den esaten du.",
+ "description": "Asteko hiztegia bi norabideetan galdetzen du – hitza ahots egokiarekin esanda, erantzuna esanda edo idatzita – eta hitz bat nola ahoskatzen edo idazten den esaten du. Testuak oraindik ez dituzte profesionalek berrikusi.",
  "examples": [
   "Hiztegi zerrenda berria ingelesez",
   "Hitz berria dog txakur da",

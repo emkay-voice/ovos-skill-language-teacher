@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Professeur de langues",
- "description": "Interroge le vocabulaire de la semaine dans les deux sens – le mot dit avec la bonne voix, la réponse dite ou écrite – et dit comment un mot se prononce ou s'écrit.",
+ "description": "Interroge le vocabulaire de la semaine dans les deux sens – le mot dit avec la bonne voix, la réponse dite ou écrite – et dit comment un mot se prononce ou s'écrit. Les textes n'ont pas encore été relus par des professionnels.",
  "examples": [
   "Nouvelle liste de vocabulaire en anglais",
   "Nouveau mot dog veut dire chien",

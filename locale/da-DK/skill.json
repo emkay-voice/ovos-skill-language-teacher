@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Sproglærer",
- "description": "Hører dig i ugens gloser begge veje – ordet sagt med den rigtige stemme, svaret sagt eller skrevet – og fortæller, hvordan et ord udtales eller staves.",
+ "description": "Hører dig i ugens gloser begge veje – ordet sagt med den rigtige stemme, svaret sagt eller skrevet – og fortæller, hvordan et ord udtales eller staves. Teksterne er ikke gennemset af fagfolk endnu.",
  "examples": [
   "Ny gloseliste på engelsk",
   "Ny glose dog betyder hund",

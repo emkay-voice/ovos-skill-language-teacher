@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Språklärare",
- "description": "Förhör veckans glosor åt båda hållen – ordet sagt med rätt röst, svaret sagt eller skrivet – och berättar hur ett ord uttalas eller stavas.",
+ "description": "Förhör veckans glosor åt båda hållen – ordet sagt med rätt röst, svaret sagt eller skrivet – och berättar hur ett ord uttalas eller stavas. Texterna är ännu inte granskade av fackfolk.",
  "examples": [
   "Ny gloslista på engelska",
   "Ny glosa dog betyder hund",
