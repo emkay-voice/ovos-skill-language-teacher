@@ -96,6 +96,11 @@ class WordLists:
         cur = self.data.setdefault("current", {})
         cur[_key(learner)] = cur[""] = wl["id"]
 
+    def forget(self, learner: str):
+        """Which list somebody was working on, away. The lists stay: they are nobody's in particular."""
+        if self.data.get("current", {}).pop(_key(learner), None) is not None:
+            self.save()
+
     def current(self, learner: Optional[str] = None) -> Optional[dict]:
         """The learner's list now – else the list used last by anyone, else the newest."""
         cur = self.data.get("current", {})
