@@ -160,6 +160,10 @@ class LanguageTeacherSkill(LookupMixin, PanelMixin, TeacherSkill):
         learner = self.progress.learner()
         return learner["name"] if learner else None
 
+    def forget_learner(self, name: str):
+        """Taken off the house's list (ovos-teacher-core, docs/who.md)."""
+        self.lists.forget(name)
+
     def _list_named(self, message) -> Optional[dict]:
         name = message.data.get("list") or ""
         return (self.lists.find(name) if name else None) or self.lists.current(self._learner_key())
